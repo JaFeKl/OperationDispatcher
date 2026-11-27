@@ -344,3 +344,29 @@ ruff check src tests
 API and MCP tests skip when their extras are absent. Node.js enables the browser-rendering regression. CI also builds and tests installed distributions outside the checkout. See [release instructions](docs/RELEASING.md), [migration notes](docs/MIGRATING_TO_1_0.md), and the [changelog](CHANGELOG.md).
 
 Licensed under [GPLv3](LICENSE). Package version: `1.0.0`.
+
+
+## AAS Operations submodel templates
+
+The reusable Operations submodel is developed in
+[src/operation_dispatcher_aas/submodel_templates/operations](src/operation_dispatcher_aas/submodel_templates/operations/README.md).
+The initial V_0_1 draft models dispatcher runtime state, basic pause/resume
+controls, an ordered queue and the current operation. Consumers supply asset
+payloads, instance identifiers and deployment configuration.
+
+Reuse the fully generated
+[operations_submodel_template.json](src/operation_dispatcher_aas/submodel_templates/operations/V_0_1/operations_submodel_template.json)
+directly from other applications, or install this checkout with
+`python -m pip install -e '.[aas]'` and import
+`operation_dispatcher_aas.submodel_templates.operations.V_0_1`.
+The JSON ships with the package. Its typed empty fields and list prototypes
+describe the complete structure; see the
+[template documentation](src/operation_dispatcher_aas/submodel_templates/operations/README.md)
+for instantiation and regeneration.
+
+This addition is unreleased; published dispatcher 1.0.0 does not include it.
+The dispatcher package version and Operations contract version (0.1.0) are
+independent. The optional AAS package can be imported without loading the
+dispatcher runtime.
+
+Run its standalone tests with `python -m pytest -q tests/test_aas_operations_v0_1.py`.

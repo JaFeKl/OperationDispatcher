@@ -1,0 +1,200 @@
+# Operations submodel template
+
+The initial contract is **V_0_1 (0.1.0, unreleased draft)**, with semantic ID
+`urn:sopl:operations:0:1:Operations`. Its version is independent of the dispatcher
+package and of consuming assets. Future contract versions live beside
+[V_0_1](V_0_1/) under this directory.
+
+The Operations contract belongs to the Operation Dispatcher. It contains no
+Wheel.me imports, asset identifiers, payload fields or deployment URLs.
+This is a custom SOPL blueprint, not an IDTA standard.
+
+## Files
+
+The [V_0_1](V_0_1/) folder contains:
+
+- `operations.py`: DispatcherState, Operations and `instantiate_v_0_1`.
+- `operationrecords.py`: native operation/dependency fields and payload callback.
+- `template.py`: complete template construction and AAS JSON serialization.
+- `operations_submodel_template.json`: generated artifact for reuse without Python.
+- `__main__.py`: regeneration command.
+- `__init__.py`: public model exports and the development version.
+
+## Contract
+
+```text
+Operations                           semantic ID urn:sopl:operations:0:1:Operations
+  Dispatcher                         collection
+    IsRunning, IsPaused              boolean
+    LastUpdated, RunningSince        UTC timestamp string
+    RuntimeLastError                 string
+    RuntimeThreadAlive               boolean
+    UptimeSeconds                    double, seconds
+    PauseDispatcher, ResumeDispatcher
+  QueueSize                          integer
+  Queue                              ordered list of operation collections
+  CurrentOperation                   operation collection; empty when absent
+  <optional application-supplied elements and history references>
+```
+
+Queue index 0 is next to dispatch. The producer supplies schedule order; the
+builder preserves it and excludes the current operation. At most one operation
+may be current, and identifiers must be unique across the entire schedule.
+CurrentOperation has the same fields and semantics as a Queue entry.
+
+Each input entry is `{is_current_operation, operation}`. The boolean selects
+membership; neither it nor the outer `operation` wrapper is exported. Operation
+fields are `created_at`, `due_date`, `id`, `job_id`, `start_time`, `finish_time`,
+`outcome`, `planned_duration`, `priority`, `release_date`, `resource_id`,
+`retry_count`, `state`, `termination_reason`, `dependencies` and `payload`.
+`planned_duration` is integer milliseconds; priority and retry_count are integers.
+Missing or null optional fields remain empty typed properties.
+
+Dependencies form a list of collections containing `created_at`, `dependency_type`,
+`depends_on_operation_id` and `id`. Dependency list position does not set execution
+order. List entries have no serialized idShort; identify operations by their `id`.
+The caller's payload builder must return a collection named `payload`.
+
+LastUpdated is the latest registered dispatch event's UTC timestamp. It is not
+generation time, a heartbeat or proof that runtime flags were observed then.
+The caller selects the event and enforces any snapshot cutoff. Unknown runtime
+values remain empty. UptimeSeconds is reported uptime, not a calculation from
+event time. RuntimeThreadAlive is independent of IsRunning. PauseDispatcher and
+ResumeDispatcher control dispatching, not an active operation or asset motion.
+
+## Use with any asset
+
+```python
+from basyx.aas import model
+from operation_dispatcher_aas.submodel_templates.operations.V_0_1 import (
+    SEMANTIC_ID,
+    TEMPLATE_ID,
+    DispatcherState,
+    Operations,
+    instantiate_v_0_1,
+)
+
+
+def reference(identifier):
+    return model.ExternalReference(
+        (model.Key(model.KeyTypes.GLOBAL_REFERENCE, identifier),)
+    )
+
+
+def payload(data):
+    return model.SubmodelElementCollection(
+        "payload",
+        [
+            model.Property("task", str, data["task"]),
+        ],
+    )
+
+
+submodel = model.Submodel(
+    "urn:example:machine:operations",
+    id_short="Operations",
+    semantic_id=reference(SEMANTIC_ID),
+    administration=model.AdministrativeInformation(template_id=TEMPLATE_ID),
+)
+instantiate_v_0_1(
+    submodel,
+    Operations(
+        payload_builder=payload,
+        state=DispatcherState(is_running=True),
+        schedule=[
+            {
+                "is_current_operation": False,
+                "operation": {
+                    "id": "task-1",
+                    "created_at": "2026-11-27T10:00:00Z",
+                    "state": "QUEUED",
+                    "dependencies": [],
+                    "payload": {"task": "inspect"},
+                },
+            }
+        ],
+    ),
+)
+```
+
+The instantiator retains caller-supplied identity and administrative metadata.
+It replaces elements and sets the kind to Instance. It performs no runtime I/O.
+
+## Identifiers
+
+The template uses this release-specific raw GitHub URL for its Submodel `id`
+and `administration.templateId` (exported as `TEMPLATE_ID`):
+
+```text
+https://raw.githubusercontent.com/JaFeKl/OperationDispatcher/operations-v0.1.0/src/operation_dispatcher_aas/submodel_templates/operations/V_0_1/operations_submodel_template.json
+```
+
+The URL will serve the JSON after the `operations-v0.1.0` release tag is
+published. Keep that tag fixed so it identifies the same released template.
+
+Each instance needs its own unique Submodel `id` and retains this URL in
+`administration.templateId`. Its `semanticId` stays
+`urn:sopl:operations:0:1:Operations`, identifying the shared contract. Element
+semantic IDs use the draft namespace `urn:sopl:operations:0:1`, which has no web
+resolver configured. Runtime API endpoints are configured separately.
+
+## Versioning
+
+Pin consumers to a versioned import or JSON artifact. Use `V_<major>_<minor>`
+directories and corresponding semantic namespaces for future contract versions.
+`VERSION` tracks the full contract version; patch releases fix implementation or
+documentation without changing the contract. Unversioned exports in
+`operation_dispatcher_aas.submodel_templates.operations` are pinned to V_0_1.
+
+## Reuse the generated JSON
+
+[operations_submodel_template.json](V_0_1/operations_submodel_template.json) contains
+a complete AAS JSON environment with one Operations submodel, kind `Template`,
+and administrative version `0`, revision `1`. Runtime values are unset. Queue
+contains one operation prototype and CurrentOperation contains the same record
+structure. Both dependency lists contain one dependency prototype. The payload
+collections are extension points for application-specific fields.
+
+When creating an instance from JSON, assign a unique submodel identifier, set
+kind to `Instance`, replace all list prototypes with actual records (or empty
+lists), and clear CurrentOperation when none is active. Populate QueueSize from
+the real queue, excluding the current operation. Python consumers can instead
+use `instantiate_v_0_1`, which builds these instance values from a snapshot.
+
+For Python builders, install this checkout with
+`python -m pip install -e '.[aas]'`. The JSON and this documentation ship in the
+wheel and source distribution. The published dispatcher 1.0.0 predates this
+addition. Application adapters own payload schemas, asset identity, history
+references and deployment configuration.
+
+Read the bundled artifact in an installed package without importing the SDK:
+
+```python
+import json
+from importlib.resources import files
+
+path = files("operation_dispatcher_aas").joinpath(
+    "submodel_templates/operations/V_0_1/operations_submodel_template.json"
+)
+environment = json.loads(path.read_text(encoding="utf-8"))
+submodel_template = environment["submodels"][0]
+```
+
+Regenerate the checked-in artifact from the repository root after builder edits:
+
+```sh
+PYTHONPATH=src python -m operation_dispatcher_aas.submodel_templates.operations.V_0_1
+```
+
+An optional output path writes the template elsewhere. Python callers can also
+use the version package's `create_template()` and `write_template(path)` helpers.
+The generated template contains no deployment URLs. PauseDispatcher and
+ResumeDispatcher are basic declarations with no inputs or outputs; instance
+builders accept optional delegation endpoints. Applications implement execution.
+
+Run standalone checks from the repository root:
+
+```sh
+python -m pip install -e '.[aas,dev]'
+python -m pytest -q tests/test_aas_operations_v0_1.py
+```

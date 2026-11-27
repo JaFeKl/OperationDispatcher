@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- Add optional `aas` dependencies and the `operation_dispatcher_aas` package,
+  hosting the initial Operations V_0_1 draft under `submodel_templates`, with
+  a generated reusable JSON template, independent contract versioning,
+  documentation and standalone tests.
+
 ## 1.0.0 — 2026-11-17
 
 ### Added

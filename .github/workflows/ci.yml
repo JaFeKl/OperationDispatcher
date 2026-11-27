@@ -50,7 +50,7 @@ jobs:
             extras: dev,mcp
             constraint: fastmcp>=3,<4
           - name: all-mcp-4
-            extras: dev,api,mcp,vis
+            extras: dev,api,mcp,vis,aas
             constraint: fastmcp>=4,<5
         # Exercise the original minimum dependency on its supported interpreter.
         # Newer interpreters resolve compatible dependencies in the base profile.

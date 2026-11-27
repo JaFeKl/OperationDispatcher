@@ -1,0 +1,1168 @@
+{
+  "submodels": [
+    {
+      "administration": {
+        "revision": "1",
+        "templateId": "https://raw.githubusercontent.com/JaFeKl/OperationDispatcher/operations-v0.1.0/src/operation_dispatcher_aas/submodel_templates/operations/V_0_1/operations_submodel_template.json",
+        "version": "0"
+      },
+      "description": [
+        {
+          "language": "en",
+          "text": "Operations 0.1 submodel template for an Operation Dispatcher. List entries are structure prototypes, not runtime records. Replace the identifier, set kind to Instance, populate runtime values and lists, and extend payload collections for your application."
+        }
+      ],
+      "id": "https://raw.githubusercontent.com/JaFeKl/OperationDispatcher/operations-v0.1.0/src/operation_dispatcher_aas/submodel_templates/operations/V_0_1/operations_submodel_template.json",
+      "idShort": "Operations",
+      "kind": "Template",
+      "modelType": "Submodel",
+      "semanticId": {
+        "keys": [
+          {
+            "type": "GlobalReference",
+            "value": "urn:sopl:operations:0:1:Operations"
+          }
+        ],
+        "type": "ExternalReference"
+      },
+      "submodelElements": [
+        {
+          "description": [
+            {
+              "language": "en",
+              "text": "Dispatcher runtime status and latest registered dispatch event timestamp."
+            }
+          ],
+          "idShort": "Dispatcher",
+          "modelType": "SubmodelElementCollection",
+          "semanticId": {
+            "keys": [
+              {
+                "type": "GlobalReference",
+                "value": "urn:sopl:operations:0:1:Dispatcher"
+              }
+            ],
+            "type": "ExternalReference"
+          },
+          "value": [
+            {
+              "description": [
+                {
+                  "language": "en",
+                  "text": "Whether the dispatcher runtime loop is running; independent of operation state."
+                }
+              ],
+              "idShort": "IsRunning",
+              "modelType": "Property",
+              "semanticId": {
+                "keys": [
+                  {
+                    "type": "GlobalReference",
+                    "value": "urn:sopl:operations:0:1:IsRunning"
+                  }
+                ],
+                "type": "ExternalReference"
+              },
+              "valueType": "xs:boolean"
+            },
+            {
+              "description": [
+                {
+                  "language": "en",
+                  "text": "Whether dispatcher runtime dispatching is paused; independent of operation pause."
+                }
+              ],
+              "idShort": "IsPaused",
+              "modelType": "Property",
+              "semanticId": {
+                "keys": [
+                  {
+                    "type": "GlobalReference",
+                    "value": "urn:sopl:operations:0:1:IsPaused"
+                  }
+                ],
+                "type": "ExternalReference"
+              },
+              "valueType": "xs:boolean"
+            },
+            {
+              "description": [
+                {
+                  "language": "en",
+                  "text": "UTC timestamp of the latest registered dispatch event. This is event time, not AAS generation time or proof that runtime flags were observed at that instant. Unknown if no event is available."
+                }
+              ],
+              "idShort": "LastUpdated",
+              "modelType": "Property",
+              "semanticId": {
+                "keys": [
+                  {
+                    "type": "GlobalReference",
+                    "value": "urn:sopl:operations:0:1:LastUpdated"
+                  }
+                ],
+                "type": "ExternalReference"
+              },
+              "valueType": "xs:string"
+            },
+            {
+              "description": [
+                {
+                  "language": "en",
+                  "text": "UTC start of the dispatcher runtime, when reported by the dispatcher."
+                }
+              ],
+              "idShort": "RunningSince",
+              "modelType": "Property",
+              "semanticId": {
+                "keys": [
+                  {
+                    "type": "GlobalReference",
+                    "value": "urn:sopl:operations:0:1:RunningSince"
+                  }
+                ],
+                "type": "ExternalReference"
+              },
+              "valueType": "xs:string"
+            },
+            {
+              "description": [
+                {
+                  "language": "en",
+                  "text": "Last runtime error text reported by the dispatcher. An empty value represents a null or unavailable source value; it does not alone establish runtime health."
+                }
+              ],
+              "idShort": "RuntimeLastError",
+              "modelType": "Property",
+              "semanticId": {
+                "keys": [
+                  {
+                    "type": "GlobalReference",
+                    "value": "urn:sopl:operations:0:1:RuntimeLastError"
+                  }
+                ],
+                "type": "ExternalReference"
+              },
+              "valueType": "xs:string"
+            },
+            {
+              "description": [
+                {
+                  "language": "en",
+                  "text": "Whether the dispatcher runtime thread is alive, as reported by the dispatcher; independent of IsRunning and IsPaused."
+                }
+              ],
+              "idShort": "RuntimeThreadAlive",
+              "modelType": "Property",
+              "semanticId": {
+                "keys": [
+                  {
+                    "type": "GlobalReference",
+                    "value": "urn:sopl:operations:0:1:RuntimeThreadAlive"
+                  }
+                ],
+                "type": "ExternalReference"
+              },
+              "valueType": "xs:boolean"
+            },
+            {
+              "description": [
+                {
+                  "language": "en",
+                  "text": "Dispatcher-reported runtime uptime in seconds. Not inferred from dispatch event times or robot uptime."
+                }
+              ],
+              "idShort": "UptimeSeconds",
+              "modelType": "Property",
+              "semanticId": {
+                "keys": [
+                  {
+                    "type": "GlobalReference",
+                    "value": "urn:sopl:operations:0:1:UptimeSeconds"
+                  }
+                ],
+                "type": "ExternalReference"
+              },
+              "valueType": "xs:double"
+            },
+            {
+              "description": [
+                {
+                  "language": "en",
+                  "text": "Pause dispatcher dispatching. No input or output variables. This controls dispatching, not the active operation or asset motion. Requires a configured invocationDelegation endpoint; execution errors belong in the operation invocation result."
+                }
+              ],
+              "idShort": "PauseDispatcher",
+              "modelType": "Operation",
+              "semanticId": {
+                "keys": [
+                  {
+                    "type": "GlobalReference",
+                    "value": "urn:sopl:operations:0:1:PauseDispatcher"
+                  }
+                ],
+                "type": "ExternalReference"
+              }
+            },
+            {
+              "description": [
+                {
+                  "language": "en",
+                  "text": "Resume dispatcher dispatching. No input or output variables. This controls dispatching, not the active operation or asset motion. Requires a configured invocationDelegation endpoint; execution errors belong in the operation invocation result."
+                }
+              ],
+              "idShort": "ResumeDispatcher",
+              "modelType": "Operation",
+              "semanticId": {
+                "keys": [
+                  {
+                    "type": "GlobalReference",
+                    "value": "urn:sopl:operations:0:1:ResumeDispatcher"
+                  }
+                ],
+                "type": "ExternalReference"
+              }
+            }
+          ]
+        },
+        {
+          "description": [
+            {
+              "language": "en",
+              "text": "Number of operations in the dispatch queue."
+            }
+          ],
+          "idShort": "QueueSize",
+          "modelType": "Property",
+          "semanticId": {
+            "keys": [
+              {
+                "type": "GlobalReference",
+                "value": "urn:sopl:operations:0:1:QueueSize"
+              }
+            ],
+            "type": "ExternalReference"
+          },
+          "valueType": "xs:long"
+        },
+        {
+          "description": [
+            {
+              "language": "en",
+              "text": "Queued operations in dispatcher schedule order. Index 0 is next scheduled for dispatch; the final index is last. Active operations are excluded. Preserve the supplied order; do not sort by identifier, priority or creation time."
+            }
+          ],
+          "idShort": "Queue",
+          "modelType": "SubmodelElementList",
+          "orderRelevant": true,
+          "semanticId": {
+            "keys": [
+              {
+                "type": "GlobalReference",
+                "value": "urn:sopl:operations:0:1:Queue"
+              }
+            ],
+            "type": "ExternalReference"
+          },
+          "semanticIdListElement": {
+            "keys": [
+              {
+                "type": "GlobalReference",
+                "value": "urn:sopl:operations:0:1:operation"
+              }
+            ],
+            "type": "ExternalReference"
+          },
+          "typeValueListElement": "SubmodelElementCollection",
+          "value": [
+            {
+              "description": [
+                {
+                  "language": "en",
+                  "text": "Native dispatcher operation, including asset-specific payload."
+                }
+              ],
+              "modelType": "SubmodelElementCollection",
+              "semanticId": {
+                "keys": [
+                  {
+                    "type": "GlobalReference",
+                    "value": "urn:sopl:operations:0:1:operation"
+                  }
+                ],
+                "type": "ExternalReference"
+              },
+              "value": [
+                {
+                  "description": [
+                    {
+                      "language": "en",
+                      "text": "UTC operation creation timestamp."
+                    }
+                  ],
+                  "idShort": "created_at",
+                  "modelType": "Property",
+                  "semanticId": {
+                    "keys": [
+                      {
+                        "type": "GlobalReference",
+                        "value": "urn:sopl:operations:0:1:operation:created_at"
+                      }
+                    ],
+                    "type": "ExternalReference"
+                  },
+                  "valueType": "xs:string"
+                },
+                {
+                  "description": [
+                    {
+                      "language": "en",
+                      "text": "UTC operation due date, when supplied."
+                    }
+                  ],
+                  "idShort": "due_date",
+                  "modelType": "Property",
+                  "semanticId": {
+                    "keys": [
+                      {
+                        "type": "GlobalReference",
+                        "value": "urn:sopl:operations:0:1:operation:due_date"
+                      }
+                    ],
+                    "type": "ExternalReference"
+                  },
+                  "valueType": "xs:string"
+                },
+                {
+                  "description": [
+                    {
+                      "language": "en",
+                      "text": "Operation identifier supplied by the dispatcher."
+                    }
+                  ],
+                  "idShort": "id",
+                  "modelType": "Property",
+                  "semanticId": {
+                    "keys": [
+                      {
+                        "type": "GlobalReference",
+                        "value": "urn:sopl:operations:0:1:operation:id"
+                      }
+                    ],
+                    "type": "ExternalReference"
+                  },
+                  "valueType": "xs:string"
+                },
+                {
+                  "description": [
+                    {
+                      "language": "en",
+                      "text": "Optional business-level operation association supplied by the API; Jobs owns current-job context."
+                    }
+                  ],
+                  "idShort": "job_id",
+                  "modelType": "Property",
+                  "semanticId": {
+                    "keys": [
+                      {
+                        "type": "GlobalReference",
+                        "value": "urn:sopl:operations:0:1:operation:job_id"
+                      }
+                    ],
+                    "type": "ExternalReference"
+                  },
+                  "valueType": "xs:string"
+                },
+                {
+                  "description": [
+                    {
+                      "language": "en",
+                      "text": "UTC operation start time, when supplied."
+                    }
+                  ],
+                  "idShort": "start_time",
+                  "modelType": "Property",
+                  "semanticId": {
+                    "keys": [
+                      {
+                        "type": "GlobalReference",
+                        "value": "urn:sopl:operations:0:1:operation:start_time"
+                      }
+                    ],
+                    "type": "ExternalReference"
+                  },
+                  "valueType": "xs:string"
+                },
+                {
+                  "description": [
+                    {
+                      "language": "en",
+                      "text": "UTC operation finish time, when supplied."
+                    }
+                  ],
+                  "idShort": "finish_time",
+                  "modelType": "Property",
+                  "semanticId": {
+                    "keys": [
+                      {
+                        "type": "GlobalReference",
+                        "value": "urn:sopl:operations:0:1:operation:finish_time"
+                      }
+                    ],
+                    "type": "ExternalReference"
+                  },
+                  "valueType": "xs:string"
+                },
+                {
+                  "description": [
+                    {
+                      "language": "en",
+                      "text": "Operation outcome reported by the dispatcher."
+                    }
+                  ],
+                  "idShort": "outcome",
+                  "modelType": "Property",
+                  "semanticId": {
+                    "keys": [
+                      {
+                        "type": "GlobalReference",
+                        "value": "urn:sopl:operations:0:1:operation:outcome"
+                      }
+                    ],
+                    "type": "ExternalReference"
+                  },
+                  "valueType": "xs:string"
+                },
+                {
+                  "description": [
+                    {
+                      "language": "en",
+                      "text": "Planned operation duration in milliseconds."
+                    }
+                  ],
+                  "idShort": "planned_duration",
+                  "modelType": "Property",
+                  "semanticId": {
+                    "keys": [
+                      {
+                        "type": "GlobalReference",
+                        "value": "urn:sopl:operations:0:1:operation:planned_duration"
+                      }
+                    ],
+                    "type": "ExternalReference"
+                  },
+                  "valueType": "xs:long"
+                },
+                {
+                  "description": [
+                    {
+                      "language": "en",
+                      "text": "Numeric operation priority; queue order is supplied separately."
+                    }
+                  ],
+                  "idShort": "priority",
+                  "modelType": "Property",
+                  "semanticId": {
+                    "keys": [
+                      {
+                        "type": "GlobalReference",
+                        "value": "urn:sopl:operations:0:1:operation:priority"
+                      }
+                    ],
+                    "type": "ExternalReference"
+                  },
+                  "valueType": "xs:long"
+                },
+                {
+                  "description": [
+                    {
+                      "language": "en",
+                      "text": "UTC operation release date, when supplied."
+                    }
+                  ],
+                  "idShort": "release_date",
+                  "modelType": "Property",
+                  "semanticId": {
+                    "keys": [
+                      {
+                        "type": "GlobalReference",
+                        "value": "urn:sopl:operations:0:1:operation:release_date"
+                      }
+                    ],
+                    "type": "ExternalReference"
+                  },
+                  "valueType": "xs:string"
+                },
+                {
+                  "description": [
+                    {
+                      "language": "en",
+                      "text": "Resource identifier associated with this operation."
+                    }
+                  ],
+                  "idShort": "resource_id",
+                  "modelType": "Property",
+                  "semanticId": {
+                    "keys": [
+                      {
+                        "type": "GlobalReference",
+                        "value": "urn:sopl:operations:0:1:operation:resource_id"
+                      }
+                    ],
+                    "type": "ExternalReference"
+                  },
+                  "valueType": "xs:string"
+                },
+                {
+                  "description": [
+                    {
+                      "language": "en",
+                      "text": "Number of operation retries."
+                    }
+                  ],
+                  "idShort": "retry_count",
+                  "modelType": "Property",
+                  "semanticId": {
+                    "keys": [
+                      {
+                        "type": "GlobalReference",
+                        "value": "urn:sopl:operations:0:1:operation:retry_count"
+                      }
+                    ],
+                    "type": "ExternalReference"
+                  },
+                  "valueType": "xs:long"
+                },
+                {
+                  "description": [
+                    {
+                      "language": "en",
+                      "text": "Operation state reported by the dispatcher."
+                    }
+                  ],
+                  "idShort": "state",
+                  "modelType": "Property",
+                  "semanticId": {
+                    "keys": [
+                      {
+                        "type": "GlobalReference",
+                        "value": "urn:sopl:operations:0:1:operation:state"
+                      }
+                    ],
+                    "type": "ExternalReference"
+                  },
+                  "valueType": "xs:string"
+                },
+                {
+                  "description": [
+                    {
+                      "language": "en",
+                      "text": "Reported reason for operation termination."
+                    }
+                  ],
+                  "idShort": "termination_reason",
+                  "modelType": "Property",
+                  "semanticId": {
+                    "keys": [
+                      {
+                        "type": "GlobalReference",
+                        "value": "urn:sopl:operations:0:1:operation:termination_reason"
+                      }
+                    ],
+                    "type": "ExternalReference"
+                  },
+                  "valueType": "xs:string"
+                },
+                {
+                  "description": [
+                    {
+                      "language": "en",
+                      "text": "Dependency objects; list position does not determine execution order."
+                    }
+                  ],
+                  "idShort": "dependencies",
+                  "modelType": "SubmodelElementList",
+                  "orderRelevant": false,
+                  "semanticId": {
+                    "keys": [
+                      {
+                        "type": "GlobalReference",
+                        "value": "urn:sopl:operations:0:1:dependencies"
+                      }
+                    ],
+                    "type": "ExternalReference"
+                  },
+                  "semanticIdListElement": {
+                    "keys": [
+                      {
+                        "type": "GlobalReference",
+                        "value": "urn:sopl:operations:0:1:dependency"
+                      }
+                    ],
+                    "type": "ExternalReference"
+                  },
+                  "typeValueListElement": "SubmodelElementCollection",
+                  "value": [
+                    {
+                      "description": [
+                        {
+                          "language": "en",
+                          "text": "Dependency prototype; replace with actual dependencies."
+                        }
+                      ],
+                      "modelType": "SubmodelElementCollection",
+                      "semanticId": {
+                        "keys": [
+                          {
+                            "type": "GlobalReference",
+                            "value": "urn:sopl:operations:0:1:dependency"
+                          }
+                        ],
+                        "type": "ExternalReference"
+                      },
+                      "value": [
+                        {
+                          "description": [
+                            {
+                              "language": "en",
+                              "text": "UTC dependency creation timestamp."
+                            }
+                          ],
+                          "idShort": "created_at",
+                          "modelType": "Property",
+                          "semanticId": {
+                            "keys": [
+                              {
+                                "type": "GlobalReference",
+                                "value": "urn:sopl:operations:0:1:dependency:created_at"
+                              }
+                            ],
+                            "type": "ExternalReference"
+                          },
+                          "valueType": "xs:string"
+                        },
+                        {
+                          "description": [
+                            {
+                              "language": "en",
+                              "text": "Dependency relationship type, for example FINISH_TO_START."
+                            }
+                          ],
+                          "idShort": "dependency_type",
+                          "modelType": "Property",
+                          "semanticId": {
+                            "keys": [
+                              {
+                                "type": "GlobalReference",
+                                "value": "urn:sopl:operations:0:1:dependency:dependency_type"
+                              }
+                            ],
+                            "type": "ExternalReference"
+                          },
+                          "valueType": "xs:string"
+                        },
+                        {
+                          "description": [
+                            {
+                              "language": "en",
+                              "text": "Identifier of the operation this dependency refers to."
+                            }
+                          ],
+                          "idShort": "depends_on_operation_id",
+                          "modelType": "Property",
+                          "semanticId": {
+                            "keys": [
+                              {
+                                "type": "GlobalReference",
+                                "value": "urn:sopl:operations:0:1:dependency:depends_on_operation_id"
+                              }
+                            ],
+                            "type": "ExternalReference"
+                          },
+                          "valueType": "xs:string"
+                        },
+                        {
+                          "description": [
+                            {
+                              "language": "en",
+                              "text": "Dependency identifier."
+                            }
+                          ],
+                          "idShort": "id",
+                          "modelType": "Property",
+                          "semanticId": {
+                            "keys": [
+                              {
+                                "type": "GlobalReference",
+                                "value": "urn:sopl:operations:0:1:dependency:id"
+                              }
+                            ],
+                            "type": "ExternalReference"
+                          },
+                          "valueType": "xs:string"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "description": [
+                    {
+                      "language": "en",
+                      "text": "Extend this collection with application-specific payload fields."
+                    }
+                  ],
+                  "idShort": "payload",
+                  "modelType": "SubmodelElementCollection"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "description": [
+            {
+              "language": "en",
+              "text": "Native dispatcher operation, including asset-specific payload."
+            }
+          ],
+          "idShort": "CurrentOperation",
+          "modelType": "SubmodelElementCollection",
+          "semanticId": {
+            "keys": [
+              {
+                "type": "GlobalReference",
+                "value": "urn:sopl:operations:0:1:operation"
+              }
+            ],
+            "type": "ExternalReference"
+          },
+          "value": [
+            {
+              "description": [
+                {
+                  "language": "en",
+                  "text": "UTC operation creation timestamp."
+                }
+              ],
+              "idShort": "created_at",
+              "modelType": "Property",
+              "semanticId": {
+                "keys": [
+                  {
+                    "type": "GlobalReference",
+                    "value": "urn:sopl:operations:0:1:operation:created_at"
+                  }
+                ],
+                "type": "ExternalReference"
+              },
+              "valueType": "xs:string"
+            },
+            {
+              "description": [
+                {
+                  "language": "en",
+                  "text": "UTC operation due date, when supplied."
+                }
+              ],
+              "idShort": "due_date",
+              "modelType": "Property",
+              "semanticId": {
+                "keys": [
+                  {
+                    "type": "GlobalReference",
+                    "value": "urn:sopl:operations:0:1:operation:due_date"
+                  }
+                ],
+                "type": "ExternalReference"
+              },
+              "valueType": "xs:string"
+            },
+            {
+              "description": [
+                {
+                  "language": "en",
+                  "text": "Operation identifier supplied by the dispatcher."
+                }
+              ],
+              "idShort": "id",
+              "modelType": "Property",
+              "semanticId": {
+                "keys": [
+                  {
+                    "type": "GlobalReference",
+                    "value": "urn:sopl:operations:0:1:operation:id"
+                  }
+                ],
+                "type": "ExternalReference"
+              },
+              "valueType": "xs:string"
+            },
+            {
+              "description": [
+                {
+                  "language": "en",
+                  "text": "Optional business-level operation association supplied by the API; Jobs owns current-job context."
+                }
+              ],
+              "idShort": "job_id",
+              "modelType": "Property",
+              "semanticId": {
+                "keys": [
+                  {
+                    "type": "GlobalReference",
+                    "value": "urn:sopl:operations:0:1:operation:job_id"
+                  }
+                ],
+                "type": "ExternalReference"
+              },
+              "valueType": "xs:string"
+            },
+            {
+              "description": [
+                {
+                  "language": "en",
+                  "text": "UTC operation start time, when supplied."
+                }
+              ],
+              "idShort": "start_time",
+              "modelType": "Property",
+              "semanticId": {
+                "keys": [
+                  {
+                    "type": "GlobalReference",
+                    "value": "urn:sopl:operations:0:1:operation:start_time"
+                  }
+                ],
+                "type": "ExternalReference"
+              },
+              "valueType": "xs:string"
+            },
+            {
+              "description": [
+                {
+                  "language": "en",
+                  "text": "UTC operation finish time, when supplied."
+                }
+              ],
+              "idShort": "finish_time",
+              "modelType": "Property",
+              "semanticId": {
+                "keys": [
+                  {
+                    "type": "GlobalReference",
+                    "value": "urn:sopl:operations:0:1:operation:finish_time"
+                  }
+                ],
+                "type": "ExternalReference"
+              },
+              "valueType": "xs:string"
+            },
+            {
+              "description": [
+                {
+                  "language": "en",
+                  "text": "Operation outcome reported by the dispatcher."
+                }
+              ],
+              "idShort": "outcome",
+              "modelType": "Property",
+              "semanticId": {
+                "keys": [
+                  {
+                    "type": "GlobalReference",
+                    "value": "urn:sopl:operations:0:1:operation:outcome"
+                  }
+                ],
+                "type": "ExternalReference"
+              },
+              "valueType": "xs:string"
+            },
+            {
+              "description": [
+                {
+                  "language": "en",
+                  "text": "Planned operation duration in milliseconds."
+                }
+              ],
+              "idShort": "planned_duration",
+              "modelType": "Property",
+              "semanticId": {
+                "keys": [
+                  {
+                    "type": "GlobalReference",
+                    "value": "urn:sopl:operations:0:1:operation:planned_duration"
+                  }
+                ],
+                "type": "ExternalReference"
+              },
+              "valueType": "xs:long"
+            },
+            {
+              "description": [
+                {
+                  "language": "en",
+                  "text": "Numeric operation priority; queue order is supplied separately."
+                }
+              ],
+              "idShort": "priority",
+              "modelType": "Property",
+              "semanticId": {
+                "keys": [
+                  {
+                    "type": "GlobalReference",
+                    "value": "urn:sopl:operations:0:1:operation:priority"
+                  }
+                ],
+                "type": "ExternalReference"
+              },
+              "valueType": "xs:long"
+            },
+            {
+              "description": [
+                {
+                  "language": "en",
+                  "text": "UTC operation release date, when supplied."
+                }
+              ],
+              "idShort": "release_date",
+              "modelType": "Property",
+              "semanticId": {
+                "keys": [
+                  {
+                    "type": "GlobalReference",
+                    "value": "urn:sopl:operations:0:1:operation:release_date"
+                  }
+                ],
+                "type": "ExternalReference"
+              },
+              "valueType": "xs:string"
+            },
+            {
+              "description": [
+                {
+                  "language": "en",
+                  "text": "Resource identifier associated with this operation."
+                }
+              ],
+              "idShort": "resource_id",
+              "modelType": "Property",
+              "semanticId": {
+                "keys": [
+                  {
+                    "type": "GlobalReference",
+                    "value": "urn:sopl:operations:0:1:operation:resource_id"
+                  }
+                ],
+                "type": "ExternalReference"
+              },
+              "valueType": "xs:string"
+            },
+            {
+              "description": [
+                {
+                  "language": "en",
+                  "text": "Number of operation retries."
+                }
+              ],
+              "idShort": "retry_count",
+              "modelType": "Property",
+              "semanticId": {
+                "keys": [
+                  {
+                    "type": "GlobalReference",
+                    "value": "urn:sopl:operations:0:1:operation:retry_count"
+                  }
+                ],
+                "type": "ExternalReference"
+              },
+              "valueType": "xs:long"
+            },
+            {
+              "description": [
+                {
+                  "language": "en",
+                  "text": "Operation state reported by the dispatcher."
+                }
+              ],
+              "idShort": "state",
+              "modelType": "Property",
+              "semanticId": {
+                "keys": [
+                  {
+                    "type": "GlobalReference",
+                    "value": "urn:sopl:operations:0:1:operation:state"
+                  }
+                ],
+                "type": "ExternalReference"
+              },
+              "valueType": "xs:string"
+            },
+            {
+              "description": [
+                {
+                  "language": "en",
+                  "text": "Reported reason for operation termination."
+                }
+              ],
+              "idShort": "termination_reason",
+              "modelType": "Property",
+              "semanticId": {
+                "keys": [
+                  {
+                    "type": "GlobalReference",
+                    "value": "urn:sopl:operations:0:1:operation:termination_reason"
+                  }
+                ],
+                "type": "ExternalReference"
+              },
+              "valueType": "xs:string"
+            },
+            {
+              "description": [
+                {
+                  "language": "en",
+                  "text": "Dependency objects; list position does not determine execution order."
+                }
+              ],
+              "idShort": "dependencies",
+              "modelType": "SubmodelElementList",
+              "orderRelevant": false,
+              "semanticId": {
+                "keys": [
+                  {
+                    "type": "GlobalReference",
+                    "value": "urn:sopl:operations:0:1:dependencies"
+                  }
+                ],
+                "type": "ExternalReference"
+              },
+              "semanticIdListElement": {
+                "keys": [
+                  {
+                    "type": "GlobalReference",
+                    "value": "urn:sopl:operations:0:1:dependency"
+                  }
+                ],
+                "type": "ExternalReference"
+              },
+              "typeValueListElement": "SubmodelElementCollection",
+              "value": [
+                {
+                  "description": [
+                    {
+                      "language": "en",
+                      "text": "Dependency prototype; replace with actual dependencies."
+                    }
+                  ],
+                  "modelType": "SubmodelElementCollection",
+                  "semanticId": {
+                    "keys": [
+                      {
+                        "type": "GlobalReference",
+                        "value": "urn:sopl:operations:0:1:dependency"
+                      }
+                    ],
+                    "type": "ExternalReference"
+                  },
+                  "value": [
+                    {
+                      "description": [
+                        {
+                          "language": "en",
+                          "text": "UTC dependency creation timestamp."
+                        }
+                      ],
+                      "idShort": "created_at",
+                      "modelType": "Property",
+                      "semanticId": {
+                        "keys": [
+                          {
+                            "type": "GlobalReference",
+                            "value": "urn:sopl:operations:0:1:dependency:created_at"
+                          }
+                        ],
+                        "type": "ExternalReference"
+                      },
+                      "valueType": "xs:string"
+                    },
+                    {
+                      "description": [
+                        {
+                          "language": "en",
+                          "text": "Dependency relationship type, for example FINISH_TO_START."
+                        }
+                      ],
+                      "idShort": "dependency_type",
+                      "modelType": "Property",
+                      "semanticId": {
+                        "keys": [
+                          {
+                            "type": "GlobalReference",
+                            "value": "urn:sopl:operations:0:1:dependency:dependency_type"
+                          }
+                        ],
+                        "type": "ExternalReference"
+                      },
+                      "valueType": "xs:string"
+                    },
+                    {
+                      "description": [
+                        {
+                          "language": "en",
+                          "text": "Identifier of the operation this dependency refers to."
+                        }
+                      ],
+                      "idShort": "depends_on_operation_id",
+                      "modelType": "Property",
+                      "semanticId": {
+                        "keys": [
+                          {
+                            "type": "GlobalReference",
+                            "value": "urn:sopl:operations:0:1:dependency:depends_on_operation_id"
+                          }
+                        ],
+                        "type": "ExternalReference"
+                      },
+                      "valueType": "xs:string"
+                    },
+                    {
+                      "description": [
+                        {
+                          "language": "en",
+                          "text": "Dependency identifier."
+                        }
+                      ],
+                      "idShort": "id",
+                      "modelType": "Property",
+                      "semanticId": {
+                        "keys": [
+                          {
+                            "type": "GlobalReference",
+                            "value": "urn:sopl:operations:0:1:dependency:id"
+                          }
+                        ],
+                        "type": "ExternalReference"
+                      },
+                      "valueType": "xs:string"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "description": [
+                {
+                  "language": "en",
+                  "text": "Extend this collection with application-specific payload fields."
+                }
+              ],
+              "idShort": "payload",
+              "modelType": "SubmodelElementCollection"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

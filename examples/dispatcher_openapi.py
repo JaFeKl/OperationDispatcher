@@ -200,7 +200,7 @@ class DemoDispatcherService:
         )
         self._runtime_controller.start()
         app = self.create_app()
-        app.run(host=self.host, port=8000, debug=False, use_reloader=False)
+        app.run(host=self.host, port=8002, debug=False, use_reloader=False)
 
     def shutdown(self) -> None:
         self._simulated_runner.cancel()
@@ -211,7 +211,7 @@ class DemoDispatcherService:
 def main() -> None:
     logging.basicConfig(level=logging.INFO)
     logger = logging.getLogger(__name__)
-    demo_dispatcher = DemoDispatcherService(host="0.0.0.0", logger=logger)
+    demo_dispatcher = DemoDispatcherService(host="localhost", logger=logger)
     try:
         asyncio.run(demo_dispatcher.run_demo())
     finally:
