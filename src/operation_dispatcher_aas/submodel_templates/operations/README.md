@@ -15,6 +15,8 @@ The [V_0_1](V_0_1/) folder contains:
 
 - `operations.py`: DispatcherState, Operations and `instantiate_v_0_1`.
 - `operationrecords.py`: native operation/dependency fields and payload callback.
+- `actions.py` and `action_signatures.json`: complete versioned action declarations,
+  input constraints and response schemas, with optional instance delegation URLs.
 - `template.py`: complete template construction and AAS JSON serialization.
 - `operations_submodel_template.json`: generated artifact for reuse without Python.
 - `__main__.py`: regeneration command.
@@ -34,8 +36,32 @@ Operations                           semantic ID urn:sopl:operations:0:1:Operati
   QueueSize                          integer
   Queue                              ordered list of operation collections
   CurrentOperation                   operation collection; empty when absent
-  <optional application-supplied elements and history references>
+  AddOperations, CancelOperation, CompleteOperation
+  PauseOperation, ResumeOperation, UpdateOperation
+  OperationHistory                   reference; unset until bound by application
+  DispatchEventHistory               reference; unset until bound by application
+  <optional application-supplied elements>
 ```
+
+All eight actions, including PauseDispatcher and ResumeDispatcher, declare
+`HttpMethod=POST`, `ApiPath`, and output variables `HttpStatusCode` (integer) and
+`Response` (application/json Blob). `OpenApiResponses` preserves success and error
+response schemas. Action semantic IDs use `urn:sopl:operations:0:1:api:<name>`.
+Input variables retain `InputRequired` and `OpenApiSchema` qualifiers, including
+nested dependency schemas, UUID and date-time formats, enums, defaults and
+nullability. These qualifiers describe the contract; the invocation adapter must
+validate it. JSON Blob inputs contain UTF-8 JSON bytes (base64 in AAS JSON).
+HTTP errors are not successes: callers inspect HttpStatusCode and Response;
+adapter failures use the AAS invocation result.
+
+AddOperations accepts a required list of requests with required payload and
+optional scheduling fields, job association and dependency descriptors.
+CancelOperation, CompleteOperation, PauseOperation, ResumeOperation and
+UpdateOperation require operation_id. CompleteOperation requires an outcome of
+SUCCESS or FAILURE and application approval; UpdateOperation accepts only the
+declared payload and scheduling fields. Their bodies preserve the complete
+request schemas in the JSON artifact. Dispatcher pause/resume have no inputs;
+they retain their HTTP response signatures.
 
 Queue index 0 is next to dispatch. The producer supplies schedule order; the
 builder preserves it and excludes the current operation. At most one operation
@@ -120,6 +146,18 @@ instantiate_v_0_1(
 The instantiator retains caller-supplied identity and administrative metadata.
 It replaces elements and sets the kind to Instance. It performs no runtime I/O.
 
+Applications can bind `pause_dispatcher_endpoint`, `resume_dispatcher_endpoint`
+and `operation_endpoints={"AddOperations": "https://example.com/operations/add"}`
+on Operations. The operation_endpoints mapping accepts the six top-level action
+names. These optional HTTP(S) adapter URLs add invocationDelegation qualifiers;
+they are unset in the template. The adapter handles HTTP path substitution,
+request mapping, schema validation and invocation execution.
+
+Bind `operation_history_reference` and `dispatch_event_history_reference` to
+ModelReferences targeting the application's separate history submodels. Both
+ReferenceElements are always declared and remain unset when no target is given.
+History submodels and concept descriptions are not bundled in this template.
+
 ## Identifiers
 
 The template uses this release-specific raw GitHub URL for its Submodel `id`
@@ -155,6 +193,12 @@ contains one operation prototype and CurrentOperation contains the same record
 structure. Both dependency lists contain one dependency prototype. The payload
 collections are extension points for application-specific fields.
 
+The record fields themselves have no values. The collection/list prototypes must
+be present to describe nested fields in an ordinary AAS JSON template: an empty
+Queue can declare its item type, but cannot show that item's fields. Likewise,
+an empty CurrentOperation cannot show its children. Prototypes are schema
+examples, not queued or active runtime records; the instantiator removes them.
+
 When creating an instance from JSON, assign a unique submodel identifier, set
 kind to `Instance`, replace all list prototypes with actual records (or empty
 lists), and clear CurrentOperation when none is active. Populate QueueSize from
@@ -165,7 +209,7 @@ For Python builders, install this checkout with
 `python -m pip install -e '.[aas]'`. The JSON and this documentation ship in the
 wheel and source distribution. The published dispatcher 1.0.0 predates this
 addition. Application adapters own payload schemas, asset identity, history
-references and deployment configuration.
+reference targets and deployment configuration.
 
 Read the bundled artifact in an installed package without importing the SDK:
 
@@ -188,9 +232,9 @@ PYTHONPATH=src python -m operation_dispatcher_aas.submodel_templates.operations.
 
 An optional output path writes the template elsewhere. Python callers can also
 use the version package's `create_template()` and `write_template(path)` helpers.
-The generated template contains no deployment URLs. PauseDispatcher and
-ResumeDispatcher are basic declarations with no inputs or outputs; instance
-builders accept optional delegation endpoints. Applications implement execution.
+The generated template contains no deployment URLs. All action invocation
+signatures and both history ReferenceElements are included, with delegation
+endpoints and reference targets unset. Applications implement execution.
 
 Run standalone checks from the repository root:
 

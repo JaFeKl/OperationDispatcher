@@ -10,12 +10,11 @@ from __future__ import annotations
 import math
 from copy import deepcopy
 from dataclasses import dataclass, field
-from urllib.parse import urlsplit
 
 from basyx.aas import model
 
 from ._model import reference, utc_text
-
+from .actions import OPERATION_ACTION_NAMES, operation_action
 from .operationrecords import PayloadBuilder, operation_entry
 
 BASE = "urn:sopl:operations:0:1"
@@ -43,37 +42,6 @@ def _collection(name: str, elements: list, description: str):
         elements,
         semantic_id=reference(f"{BASE}:{name}"),
         description={"en": description},
-    )
-
-
-def _control_operation(name: str, endpoint: str | None) -> model.Operation:
-    qualifiers = []
-    if endpoint is not None:
-        url = urlsplit(endpoint)
-        if (
-            url.scheme not in {"http", "https"}
-            or not url.hostname
-            or url.username is not None
-            or url.password is not None
-            or url.query
-            or url.fragment
-        ):
-            raise ValueError(
-                "Dispatcher endpoint must be HTTP(S) without credentials, query or fragment"
-            )
-        qualifiers.append(model.Qualifier("invocationDelegation", str, endpoint))
-    action = "Pause" if name == "PauseDispatcher" else "Resume"
-    return model.Operation(
-        name,
-        semantic_id=reference(f"{BASE}:{name}"),
-        description={
-            "en": (
-                f"{action} dispatcher dispatching. No input or output variables. "
-                "This controls dispatching, not the active operation or asset motion. "
-                "Requires a configured invocationDelegation endpoint; execution errors belong in the operation invocation result."
-            )
-        },
-        qualifier=qualifiers,
     )
 
 
@@ -122,6 +90,9 @@ class Operations:
     extra_elements: list[model.SubmodelElement] = field(default_factory=list)
     pause_dispatcher_endpoint: str | None = None
     resume_dispatcher_endpoint: str | None = None
+    operation_endpoints: dict[str, str] = field(default_factory=dict)
+    operation_history_reference: model.ModelReference | None = None
+    dispatch_event_history_reference: model.ModelReference | None = None
 
     @property
     def queued_operations(self) -> list[dict]:
@@ -133,6 +104,9 @@ class Operations:
 
     def validate(self) -> None:
         self.state.validate()
+        unknown_actions = self.operation_endpoints.keys() - set(OPERATION_ACTION_NAMES)
+        if unknown_actions:
+            raise ValueError(f"Unsupported operation actions: {sorted(unknown_actions)}")
         for entry in self.schedule:
             operation_entry(entry, self.payload_builder)
         if len(self.active_operations) > 1:
@@ -198,10 +172,10 @@ class Operations:
                         self.state.uptime_seconds,
                         "Dispatcher-reported runtime uptime in seconds. Not inferred from dispatch event times or robot uptime.",
                     ),
-                    _control_operation(
+                    operation_action(
                         "PauseDispatcher", self.pause_dispatcher_endpoint
                     ),
-                    _control_operation(
+                    operation_action(
                         "ResumeDispatcher", self.resume_dispatcher_endpoint
                     ),
                 ],
@@ -240,6 +214,24 @@ class Operations:
                 },
             )
         values.append(current_operation)
+        values.extend(
+            operation_action(name, self.operation_endpoints.get(name))
+            for name in OPERATION_ACTION_NAMES
+        )
+        for name, target in (
+            ("OperationHistory", self.operation_history_reference),
+            ("DispatchEventHistory", self.dispatch_event_history_reference),
+        ):
+            values.append(
+                model.ReferenceElement(
+                    name,
+                    deepcopy(target),
+                    semantic_id=reference(f"{BASE}:{name}"),
+                    description={
+                        "en": f"Reference to the separate {name} Time Series submodel."
+                    },
+                )
+            )
         values.extend(deepcopy(self.extra_elements))
         if len({e.id_short for e in values}) != len(values):
             raise ValueError("Duplicate dispatcher element idShort")

@@ -6,6 +6,9 @@
   hosting the initial Operations V_0_1 draft under `submodel_templates`, with
   a generated reusable JSON template, independent contract versioning,
   documentation and standalone tests.
+- Restore all eight Operations action signatures with complete input constraints,
+  HTTP metadata and response schemas, plus both history references. Template
+  delegation endpoints, reference targets and runtime values remain unset.
 
 ## 1.0.0 — 2026-11-17
 
