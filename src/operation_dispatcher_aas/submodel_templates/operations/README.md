@@ -36,12 +36,22 @@ Operations                           semantic ID urn:sopl:operations:0:1:Operati
   QueueSize                          integer
   Queue                              ordered list of operation collections
   CurrentOperation                   operation collection; empty when absent
-  AddOperations, CancelOperation, CompleteOperation
-  PauseOperation, ResumeOperation, UpdateOperation
-  OperationHistory                   reference; unset until bound by application
-  DispatchEventHistory               reference; unset until bound by application
+  OperationActions                   collection
+    AddOperations, CancelOperation, CompleteOperation
+    PauseOperation, ResumeOperation, UpdateOperation
+  HistoryReferences                  collection
+    OperationHistory                 reference; unset until bound by application
+    DispatchEventHistory             reference; unset until bound by application
   <optional application-supplied elements>
 ```
+
+OperationActions groups the six actions that manage individual operations.
+Dispatcher pause/resume remain inside Dispatcher. HistoryReferences groups the
+two links to separate history submodels. Clients address these members through
+their collection paths, for example `OperationActions.AddOperations` and
+`HistoryReferences.OperationHistory`. Member semantic IDs and invocation schemas
+are preserved; the collections have semantic IDs ending in `:OperationActions`
+and `:HistoryReferences` in the same contract namespace.
 
 All eight actions, including PauseDispatcher and ResumeDispatcher, declare
 `HttpMethod=POST`, `ApiPath`, and output variables `HttpStatusCode` (integer) and
@@ -148,14 +158,15 @@ It replaces elements and sets the kind to Instance. It performs no runtime I/O.
 
 Applications can bind `pause_dispatcher_endpoint`, `resume_dispatcher_endpoint`
 and `operation_endpoints={"AddOperations": "https://example.com/operations/add"}`
-on Operations. The operation_endpoints mapping accepts the six top-level action
+on Operations. The operation_endpoints mapping accepts the six OperationActions
 names. These optional HTTP(S) adapter URLs add invocationDelegation qualifiers;
 they are unset in the template. The adapter handles HTTP path substitution,
 request mapping, schema validation and invocation execution.
 
 Bind `operation_history_reference` and `dispatch_event_history_reference` to
 ModelReferences targeting the application's separate history submodels. Both
-ReferenceElements are always declared and remain unset when no target is given.
+ReferenceElements are always declared under HistoryReferences and remain unset
+when no target is given.
 History submodels and concept descriptions are not bundled in this template.
 
 ## Identifiers

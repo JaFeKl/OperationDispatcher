@@ -1302,63 +1302,828 @@
           "description": [
             {
               "language": "en",
-              "text": "Adds one or more operations to the dispatcher queue and emits operation-added lifecycle events for accepted items.  Requires a configured invocationDelegation endpoint; source POST /operations/add. InputRequired and OpenApiSchema qualifiers describe the input contract; the adapter must validate it."
+              "text": "Actions for adding, cancelling, completing, pausing, resuming and updating operations."
             }
           ],
-          "idShort": "AddOperations",
-          "inputVariables": [
+          "idShort": "OperationActions",
+          "modelType": "SubmodelElementCollection",
+          "semanticId": {
+            "keys": [
+              {
+                "type": "GlobalReference",
+                "value": "urn:sopl:operations:0:1:OperationActions"
+              }
+            ],
+            "type": "ExternalReference"
+          },
+          "value": [
             {
-              "value": {
-                "description": [
+              "description": [
+                {
+                  "language": "en",
+                  "text": "Adds one or more operations to the dispatcher queue and emits operation-added lifecycle events for accepted items.  Requires a configured invocationDelegation endpoint; source POST /operations/add. InputRequired and OpenApiSchema qualifiers describe the input contract; the adapter must validate it."
+                }
+              ],
+              "idShort": "AddOperations",
+              "inputVariables": [
+                {
+                  "value": {
+                    "description": [
+                      {
+                        "language": "en",
+                        "text": "Required. Signature contains one schema prototype; replace it with the actual supplied items."
+                      }
+                    ],
+                    "idShort": "body",
+                    "modelType": "SubmodelElementList",
+                    "orderRelevant": true,
+                    "qualifiers": [
+                      {
+                        "kind": "ConceptQualifier",
+                        "type": "InputRequired",
+                        "value": "true",
+                        "valueType": "xs:string"
+                      },
+                      {
+                        "kind": "ConceptQualifier",
+                        "type": "OpenApiSchema",
+                        "value": "{\"items\":{\"properties\":{\"dependencies\":{\"description\":\"Optional list of dependency descriptors evaluated by dependency_type and depends_on_operation_id.\",\"items\":{\"properties\":{\"dependency_type\":{\"enum\":[\"FINISH_TO_START\",\"START_TO_START\"],\"type\":\"string\"},\"depends_on_operation_id\":{\"format\":\"uuid\",\"type\":\"string\"}},\"required\":[\"depends_on_operation_id\",\"dependency_type\"],\"type\":\"object\"},\"type\":\"array\"},\"due_date\":{\"format\":\"date-time\",\"type\":\"string\"},\"job_id\":{\"description\":\"Optional business-level operation identifier independent from dependency links.\",\"type\":\"string\"},\"payload\":{\"additionalProperties\":true,\"type\":\"object\"},\"planned_duration\":{\"description\":\"Planned operation duration in milliseconds.\",\"format\":\"int64\",\"type\":\"integer\"},\"priority\":{\"type\":\"integer\"},\"release_date\":{\"format\":\"date-time\",\"type\":\"string\"}},\"required\":[\"payload\"],\"type\":\"object\"},\"type\":\"array\"}",
+                        "valueType": "xs:string"
+                      }
+                    ],
+                    "semanticId": {
+                      "keys": [
+                        {
+                          "type": "GlobalReference",
+                          "value": "urn:sopl:operations:0:1:api:AddOperations:body"
+                        }
+                      ],
+                      "type": "ExternalReference"
+                    },
+                    "semanticIdListElement": {
+                      "keys": [
+                        {
+                          "type": "GlobalReference",
+                          "value": "urn:sopl:operations:0:1:api:AddOperations:body:Item"
+                        }
+                      ],
+                      "type": "ExternalReference"
+                    },
+                    "typeValueListElement": "SubmodelElementCollection",
+                    "value": [
+                      {
+                        "description": [
+                          {
+                            "language": "en",
+                            "text": "Required."
+                          }
+                        ],
+                        "modelType": "SubmodelElementCollection",
+                        "qualifiers": [
+                          {
+                            "kind": "ConceptQualifier",
+                            "type": "InputRequired",
+                            "value": "true",
+                            "valueType": "xs:string"
+                          },
+                          {
+                            "kind": "ConceptQualifier",
+                            "type": "OpenApiSchema",
+                            "value": "{\"properties\":{\"dependencies\":{\"description\":\"Optional list of dependency descriptors evaluated by dependency_type and depends_on_operation_id.\",\"items\":{\"properties\":{\"dependency_type\":{\"enum\":[\"FINISH_TO_START\",\"START_TO_START\"],\"type\":\"string\"},\"depends_on_operation_id\":{\"format\":\"uuid\",\"type\":\"string\"}},\"required\":[\"depends_on_operation_id\",\"dependency_type\"],\"type\":\"object\"},\"type\":\"array\"},\"due_date\":{\"format\":\"date-time\",\"type\":\"string\"},\"job_id\":{\"description\":\"Optional business-level operation identifier independent from dependency links.\",\"type\":\"string\"},\"payload\":{\"additionalProperties\":true,\"type\":\"object\"},\"planned_duration\":{\"description\":\"Planned operation duration in milliseconds.\",\"format\":\"int64\",\"type\":\"integer\"},\"priority\":{\"type\":\"integer\"},\"release_date\":{\"format\":\"date-time\",\"type\":\"string\"}},\"required\":[\"payload\"],\"type\":\"object\"}",
+                            "valueType": "xs:string"
+                          }
+                        ],
+                        "semanticId": {
+                          "keys": [
+                            {
+                              "type": "GlobalReference",
+                              "value": "urn:sopl:operations:0:1:api:AddOperations:body:Item"
+                            }
+                          ],
+                          "type": "ExternalReference"
+                        },
+                        "value": [
+                          {
+                            "description": [
+                              {
+                                "language": "en",
+                                "text": "Optional list of dependency descriptors evaluated by dependency_type and depends_on_operation_id. Optional; omit to let the API use its default. Signature contains one schema prototype; replace it with the actual supplied items."
+                              }
+                            ],
+                            "idShort": "dependencies",
+                            "modelType": "SubmodelElementList",
+                            "orderRelevant": true,
+                            "qualifiers": [
+                              {
+                                "kind": "ConceptQualifier",
+                                "type": "InputRequired",
+                                "value": "false",
+                                "valueType": "xs:string"
+                              },
+                              {
+                                "kind": "ConceptQualifier",
+                                "type": "OpenApiSchema",
+                                "value": "{\"description\":\"Optional list of dependency descriptors evaluated by dependency_type and depends_on_operation_id.\",\"items\":{\"properties\":{\"dependency_type\":{\"enum\":[\"FINISH_TO_START\",\"START_TO_START\"],\"type\":\"string\"},\"depends_on_operation_id\":{\"format\":\"uuid\",\"type\":\"string\"}},\"required\":[\"depends_on_operation_id\",\"dependency_type\"],\"type\":\"object\"},\"type\":\"array\"}",
+                                "valueType": "xs:string"
+                              }
+                            ],
+                            "semanticId": {
+                              "keys": [
+                                {
+                                  "type": "GlobalReference",
+                                  "value": "urn:sopl:operations:0:1:api:AddOperations:body:Item:dependencies"
+                                }
+                              ],
+                              "type": "ExternalReference"
+                            },
+                            "semanticIdListElement": {
+                              "keys": [
+                                {
+                                  "type": "GlobalReference",
+                                  "value": "urn:sopl:operations:0:1:api:AddOperations:body:Item:dependencies:Item"
+                                }
+                              ],
+                              "type": "ExternalReference"
+                            },
+                            "typeValueListElement": "SubmodelElementCollection",
+                            "value": [
+                              {
+                                "description": [
+                                  {
+                                    "language": "en",
+                                    "text": "Required."
+                                  }
+                                ],
+                                "modelType": "SubmodelElementCollection",
+                                "qualifiers": [
+                                  {
+                                    "kind": "ConceptQualifier",
+                                    "type": "InputRequired",
+                                    "value": "true",
+                                    "valueType": "xs:string"
+                                  },
+                                  {
+                                    "kind": "ConceptQualifier",
+                                    "type": "OpenApiSchema",
+                                    "value": "{\"properties\":{\"dependency_type\":{\"enum\":[\"FINISH_TO_START\",\"START_TO_START\"],\"type\":\"string\"},\"depends_on_operation_id\":{\"format\":\"uuid\",\"type\":\"string\"}},\"required\":[\"depends_on_operation_id\",\"dependency_type\"],\"type\":\"object\"}",
+                                    "valueType": "xs:string"
+                                  }
+                                ],
+                                "semanticId": {
+                                  "keys": [
+                                    {
+                                      "type": "GlobalReference",
+                                      "value": "urn:sopl:operations:0:1:api:AddOperations:body:Item:dependencies:Item"
+                                    }
+                                  ],
+                                  "type": "ExternalReference"
+                                },
+                                "value": [
+                                  {
+                                    "description": [
+                                      {
+                                        "language": "en",
+                                        "text": "Required."
+                                      }
+                                    ],
+                                    "idShort": "dependency_type",
+                                    "modelType": "Property",
+                                    "qualifiers": [
+                                      {
+                                        "kind": "ConceptQualifier",
+                                        "type": "InputRequired",
+                                        "value": "true",
+                                        "valueType": "xs:string"
+                                      },
+                                      {
+                                        "kind": "ConceptQualifier",
+                                        "type": "OpenApiSchema",
+                                        "value": "{\"enum\":[\"FINISH_TO_START\",\"START_TO_START\"],\"type\":\"string\"}",
+                                        "valueType": "xs:string"
+                                      }
+                                    ],
+                                    "semanticId": {
+                                      "keys": [
+                                        {
+                                          "type": "GlobalReference",
+                                          "value": "urn:sopl:operations:0:1:api:AddOperations:body:Item:dependencies:Item:dependency_type"
+                                        }
+                                      ],
+                                      "type": "ExternalReference"
+                                    },
+                                    "valueType": "xs:string"
+                                  },
+                                  {
+                                    "description": [
+                                      {
+                                        "language": "en",
+                                        "text": "Required."
+                                      }
+                                    ],
+                                    "idShort": "depends_on_operation_id",
+                                    "modelType": "Property",
+                                    "qualifiers": [
+                                      {
+                                        "kind": "ConceptQualifier",
+                                        "type": "InputRequired",
+                                        "value": "true",
+                                        "valueType": "xs:string"
+                                      },
+                                      {
+                                        "kind": "ConceptQualifier",
+                                        "type": "OpenApiSchema",
+                                        "value": "{\"format\":\"uuid\",\"type\":\"string\"}",
+                                        "valueType": "xs:string"
+                                      }
+                                    ],
+                                    "semanticId": {
+                                      "keys": [
+                                        {
+                                          "type": "GlobalReference",
+                                          "value": "urn:sopl:operations:0:1:api:AddOperations:body:Item:dependencies:Item:depends_on_operation_id"
+                                        }
+                                      ],
+                                      "type": "ExternalReference"
+                                    },
+                                    "valueType": "xs:string"
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "description": [
+                              {
+                                "language": "en",
+                                "text": "Optional; omit to let the API use its default."
+                              }
+                            ],
+                            "idShort": "due_date",
+                            "modelType": "Property",
+                            "qualifiers": [
+                              {
+                                "kind": "ConceptQualifier",
+                                "type": "InputRequired",
+                                "value": "false",
+                                "valueType": "xs:string"
+                              },
+                              {
+                                "kind": "ConceptQualifier",
+                                "type": "OpenApiSchema",
+                                "value": "{\"format\":\"date-time\",\"type\":\"string\"}",
+                                "valueType": "xs:string"
+                              }
+                            ],
+                            "semanticId": {
+                              "keys": [
+                                {
+                                  "type": "GlobalReference",
+                                  "value": "urn:sopl:operations:0:1:api:AddOperations:body:Item:due_date"
+                                }
+                              ],
+                              "type": "ExternalReference"
+                            },
+                            "valueType": "xs:string"
+                          },
+                          {
+                            "description": [
+                              {
+                                "language": "en",
+                                "text": "Optional business-level operation identifier independent from dependency links. Optional; omit to let the API use its default."
+                              }
+                            ],
+                            "idShort": "job_id",
+                            "modelType": "Property",
+                            "qualifiers": [
+                              {
+                                "kind": "ConceptQualifier",
+                                "type": "InputRequired",
+                                "value": "false",
+                                "valueType": "xs:string"
+                              },
+                              {
+                                "kind": "ConceptQualifier",
+                                "type": "OpenApiSchema",
+                                "value": "{\"description\":\"Optional business-level operation identifier independent from dependency links.\",\"type\":\"string\"}",
+                                "valueType": "xs:string"
+                              }
+                            ],
+                            "semanticId": {
+                              "keys": [
+                                {
+                                  "type": "GlobalReference",
+                                  "value": "urn:sopl:operations:0:1:api:AddOperations:body:Item:job_id"
+                                }
+                              ],
+                              "type": "ExternalReference"
+                            },
+                            "valueType": "xs:string"
+                          },
+                          {
+                            "contentType": "application/json",
+                            "description": [
+                              {
+                                "language": "en",
+                                "text": "Required. Supply JSON as UTF-8 bytes in an application/json Blob (base64 in AAS JSON)."
+                              }
+                            ],
+                            "idShort": "payload",
+                            "modelType": "Blob",
+                            "qualifiers": [
+                              {
+                                "kind": "ConceptQualifier",
+                                "type": "InputRequired",
+                                "value": "true",
+                                "valueType": "xs:string"
+                              },
+                              {
+                                "kind": "ConceptQualifier",
+                                "type": "OpenApiSchema",
+                                "value": "{\"additionalProperties\":true,\"type\":\"object\"}",
+                                "valueType": "xs:string"
+                              }
+                            ],
+                            "semanticId": {
+                              "keys": [
+                                {
+                                  "type": "GlobalReference",
+                                  "value": "urn:sopl:operations:0:1:api:AddOperations:body:Item:payload"
+                                }
+                              ],
+                              "type": "ExternalReference"
+                            }
+                          },
+                          {
+                            "description": [
+                              {
+                                "language": "en",
+                                "text": "Planned operation duration in milliseconds. Optional; omit to let the API use its default."
+                              }
+                            ],
+                            "idShort": "planned_duration",
+                            "modelType": "Property",
+                            "qualifiers": [
+                              {
+                                "kind": "ConceptQualifier",
+                                "type": "InputRequired",
+                                "value": "false",
+                                "valueType": "xs:string"
+                              },
+                              {
+                                "kind": "ConceptQualifier",
+                                "type": "OpenApiSchema",
+                                "value": "{\"description\":\"Planned operation duration in milliseconds.\",\"format\":\"int64\",\"type\":\"integer\"}",
+                                "valueType": "xs:string"
+                              }
+                            ],
+                            "semanticId": {
+                              "keys": [
+                                {
+                                  "type": "GlobalReference",
+                                  "value": "urn:sopl:operations:0:1:api:AddOperations:body:Item:planned_duration"
+                                }
+                              ],
+                              "type": "ExternalReference"
+                            },
+                            "valueType": "xs:long"
+                          },
+                          {
+                            "description": [
+                              {
+                                "language": "en",
+                                "text": "Optional; omit to let the API use its default."
+                              }
+                            ],
+                            "idShort": "priority",
+                            "modelType": "Property",
+                            "qualifiers": [
+                              {
+                                "kind": "ConceptQualifier",
+                                "type": "InputRequired",
+                                "value": "false",
+                                "valueType": "xs:string"
+                              },
+                              {
+                                "kind": "ConceptQualifier",
+                                "type": "OpenApiSchema",
+                                "value": "{\"type\":\"integer\"}",
+                                "valueType": "xs:string"
+                              }
+                            ],
+                            "semanticId": {
+                              "keys": [
+                                {
+                                  "type": "GlobalReference",
+                                  "value": "urn:sopl:operations:0:1:api:AddOperations:body:Item:priority"
+                                }
+                              ],
+                              "type": "ExternalReference"
+                            },
+                            "valueType": "xs:long"
+                          },
+                          {
+                            "description": [
+                              {
+                                "language": "en",
+                                "text": "Optional; omit to let the API use its default."
+                              }
+                            ],
+                            "idShort": "release_date",
+                            "modelType": "Property",
+                            "qualifiers": [
+                              {
+                                "kind": "ConceptQualifier",
+                                "type": "InputRequired",
+                                "value": "false",
+                                "valueType": "xs:string"
+                              },
+                              {
+                                "kind": "ConceptQualifier",
+                                "type": "OpenApiSchema",
+                                "value": "{\"format\":\"date-time\",\"type\":\"string\"}",
+                                "valueType": "xs:string"
+                              }
+                            ],
+                            "semanticId": {
+                              "keys": [
+                                {
+                                  "type": "GlobalReference",
+                                  "value": "urn:sopl:operations:0:1:api:AddOperations:body:Item:release_date"
+                                }
+                              ],
+                              "type": "ExternalReference"
+                            },
+                            "valueType": "xs:string"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              ],
+              "modelType": "Operation",
+              "outputVariables": [
+                {
+                  "value": {
+                    "description": [
+                      {
+                        "language": "en",
+                        "text": "HTTP status returned by the upstream API, including documented error statuses."
+                      }
+                    ],
+                    "idShort": "HttpStatusCode",
+                    "modelType": "Property",
+                    "semanticId": {
+                      "keys": [
+                        {
+                          "type": "GlobalReference",
+                          "value": "urn:sopl:operations:0:1:api:HttpStatusCode"
+                        }
+                      ],
+                      "type": "ExternalReference"
+                    },
+                    "valueType": "xs:int"
+                  }
+                },
+                {
+                  "value": {
+                    "contentType": "application/json",
+                    "description": [
+                      {
+                        "language": "en",
+                        "text": "Complete upstream JSON response. HTTP errors are not success; inspect HttpStatusCode. Adapter failures use the AAS invocation result."
+                      }
+                    ],
+                    "idShort": "Response",
+                    "modelType": "Blob",
+                    "qualifiers": [
+                      {
+                        "kind": "ConceptQualifier",
+                        "type": "OpenApiResponses",
+                        "value": "{\"201\":{\"items\":{\"properties\":{\"is_current_operation\":{\"type\":\"boolean\"},\"operation\":{\"properties\":{\"created_at\":{\"format\":\"date-time\",\"type\":\"string\"},\"dependencies\":{\"items\":{\"properties\":{\"created_at\":{\"format\":\"date-time\",\"type\":\"string\"},\"dependency_type\":{\"enum\":[\"FINISH_TO_START\",\"START_TO_START\"],\"type\":\"string\"},\"depends_on_operation_id\":{\"format\":\"uuid\",\"type\":\"string\"},\"id\":{\"format\":\"uuid\",\"type\":\"string\"}},\"required\":[\"id\",\"depends_on_operation_id\",\"dependency_type\",\"created_at\"],\"type\":\"object\"},\"type\":\"array\"},\"due_date\":{\"format\":\"date-time\",\"type\":\"string\"},\"finish_time\":{\"oneOf\":[{\"format\":\"date-time\",\"type\":\"string\"},{\"type\":\"null\"}]},\"id\":{\"format\":\"uuid\",\"type\":\"string\"},\"job_id\":{\"oneOf\":[{\"type\":\"string\"},{\"type\":\"null\"}]},\"outcome\":{\"type\":\"string\"},\"payload\":{\"additionalProperties\":true,\"type\":\"object\"},\"planned_duration\":{\"description\":\"Planned operation duration in milliseconds.\",\"format\":\"int64\",\"type\":\"integer\"},\"priority\":{\"type\":\"integer\"},\"release_date\":{\"format\":\"date-time\",\"type\":\"string\"},\"resource_id\":{\"type\":\"string\"},\"retry_count\":{\"type\":\"integer\"},\"start_time\":{\"oneOf\":[{\"format\":\"date-time\",\"type\":\"string\"},{\"type\":\"null\"}]},\"state\":{\"type\":\"string\"},\"termination_reason\":{\"type\":\"string\"}},\"required\":[\"id\",\"payload\",\"resource_id\",\"priority\",\"dependencies\",\"state\",\"outcome\",\"termination_reason\",\"retry_count\",\"created_at\"],\"type\":\"object\"}},\"required\":[\"operation\",\"is_current_operation\"],\"type\":\"object\"},\"type\":\"array\"},\"400\":{\"properties\":{\"code\":{\"type\":\"string\"},\"details\":{\"additionalProperties\":true,\"type\":\"object\"},\"error\":{\"type\":\"string\"},\"message\":{\"type\":\"string\"}},\"required\":[\"error\",\"message\",\"code\"],\"type\":\"object\"}}",
+                        "valueType": "xs:string"
+                      }
+                    ],
+                    "semanticId": {
+                      "keys": [
+                        {
+                          "type": "GlobalReference",
+                          "value": "urn:sopl:operations:0:1:api:AddOperations:Response"
+                        }
+                      ],
+                      "type": "ExternalReference"
+                    }
+                  }
+                }
+              ],
+              "qualifiers": [
+                {
+                  "kind": "ConceptQualifier",
+                  "type": "HttpMethod",
+                  "value": "POST",
+                  "valueType": "xs:string"
+                },
+                {
+                  "kind": "ConceptQualifier",
+                  "type": "ApiPath",
+                  "value": "/operations/add",
+                  "valueType": "xs:string"
+                }
+              ],
+              "semanticId": {
+                "keys": [
                   {
-                    "language": "en",
-                    "text": "Required. Signature contains one schema prototype; replace it with the actual supplied items."
+                    "type": "GlobalReference",
+                    "value": "urn:sopl:operations:0:1:api:AddOperations"
                   }
                 ],
-                "idShort": "body",
-                "modelType": "SubmodelElementList",
-                "orderRelevant": true,
-                "qualifiers": [
-                  {
-                    "kind": "ConceptQualifier",
-                    "type": "InputRequired",
-                    "value": "true",
-                    "valueType": "xs:string"
-                  },
-                  {
-                    "kind": "ConceptQualifier",
-                    "type": "OpenApiSchema",
-                    "value": "{\"items\":{\"properties\":{\"dependencies\":{\"description\":\"Optional list of dependency descriptors evaluated by dependency_type and depends_on_operation_id.\",\"items\":{\"properties\":{\"dependency_type\":{\"enum\":[\"FINISH_TO_START\",\"START_TO_START\"],\"type\":\"string\"},\"depends_on_operation_id\":{\"format\":\"uuid\",\"type\":\"string\"}},\"required\":[\"depends_on_operation_id\",\"dependency_type\"],\"type\":\"object\"},\"type\":\"array\"},\"due_date\":{\"format\":\"date-time\",\"type\":\"string\"},\"job_id\":{\"description\":\"Optional business-level operation identifier independent from dependency links.\",\"type\":\"string\"},\"payload\":{\"additionalProperties\":true,\"type\":\"object\"},\"planned_duration\":{\"description\":\"Planned operation duration in milliseconds.\",\"format\":\"int64\",\"type\":\"integer\"},\"priority\":{\"type\":\"integer\"},\"release_date\":{\"format\":\"date-time\",\"type\":\"string\"}},\"required\":[\"payload\"],\"type\":\"object\"},\"type\":\"array\"}",
-                    "valueType": "xs:string"
-                  }
-                ],
-                "semanticId": {
-                  "keys": [
-                    {
-                      "type": "GlobalReference",
-                      "value": "urn:sopl:operations:0:1:api:AddOperations:body"
-                    }
-                  ],
-                  "type": "ExternalReference"
-                },
-                "semanticIdListElement": {
-                  "keys": [
-                    {
-                      "type": "GlobalReference",
-                      "value": "urn:sopl:operations:0:1:api:AddOperations:body:Item"
-                    }
-                  ],
-                  "type": "ExternalReference"
-                },
-                "typeValueListElement": "SubmodelElementCollection",
-                "value": [
-                  {
+                "type": "ExternalReference"
+              }
+            },
+            {
+              "description": [
+                {
+                  "language": "en",
+                  "text": "Requests cancellation of a operation.  Requires a configured invocationDelegation endpoint; source POST /operations/{operation_id}/cancel. InputRequired and OpenApiSchema qualifiers describe the input contract; the adapter must validate it."
+                }
+              ],
+              "idShort": "CancelOperation",
+              "inputVariables": [
+                {
+                  "value": {
                     "description": [
                       {
                         "language": "en",
                         "text": "Required."
                       }
                     ],
+                    "idShort": "operation_id",
+                    "modelType": "Property",
+                    "qualifiers": [
+                      {
+                        "kind": "ConceptQualifier",
+                        "type": "InputRequired",
+                        "value": "true",
+                        "valueType": "xs:string"
+                      },
+                      {
+                        "kind": "ConceptQualifier",
+                        "type": "OpenApiSchema",
+                        "value": "{\"format\":\"uuid\",\"type\":\"string\"}",
+                        "valueType": "xs:string"
+                      }
+                    ],
+                    "semanticId": {
+                      "keys": [
+                        {
+                          "type": "GlobalReference",
+                          "value": "urn:sopl:operations:0:1:api:CancelOperation:operation_id"
+                        }
+                      ],
+                      "type": "ExternalReference"
+                    },
+                    "valueType": "xs:string"
+                  }
+                },
+                {
+                  "value": {
+                    "description": [
+                      {
+                        "language": "en",
+                        "text": "Optional; omit to let the API use its default."
+                      }
+                    ],
+                    "idShort": "body",
+                    "modelType": "SubmodelElementCollection",
+                    "qualifiers": [
+                      {
+                        "kind": "ConceptQualifier",
+                        "type": "InputRequired",
+                        "value": "false",
+                        "valueType": "xs:string"
+                      },
+                      {
+                        "kind": "ConceptQualifier",
+                        "type": "OpenApiSchema",
+                        "value": "{\"example\":{\"meta_data\":{},\"termination_reason\":\"INTERNAL_ERROR\"},\"properties\":{\"meta_data\":{\"additionalProperties\":true,\"default\":{},\"example\":{},\"type\":\"object\"},\"termination_reason\":{\"default\":\"INTERNAL_ERROR\",\"enum\":[\"NONE\",\"USER_REQUEST\",\"TIMEOUT\",\"DEPENDENCY_FAILED\",\"INTERNAL_ERROR\",\"EXTERNAL_ERROR\"],\"type\":\"string\"}},\"type\":\"object\"}",
+                        "valueType": "xs:string"
+                      }
+                    ],
+                    "semanticId": {
+                      "keys": [
+                        {
+                          "type": "GlobalReference",
+                          "value": "urn:sopl:operations:0:1:api:CancelOperation:body"
+                        }
+                      ],
+                      "type": "ExternalReference"
+                    },
+                    "value": [
+                      {
+                        "contentType": "application/json",
+                        "description": [
+                          {
+                            "language": "en",
+                            "text": "Optional; omit to let the API use its default. Supply JSON as UTF-8 bytes in an application/json Blob (base64 in AAS JSON)."
+                          }
+                        ],
+                        "idShort": "meta_data",
+                        "modelType": "Blob",
+                        "qualifiers": [
+                          {
+                            "kind": "ConceptQualifier",
+                            "type": "InputRequired",
+                            "value": "false",
+                            "valueType": "xs:string"
+                          },
+                          {
+                            "kind": "ConceptQualifier",
+                            "type": "OpenApiSchema",
+                            "value": "{\"additionalProperties\":true,\"default\":{},\"example\":{},\"type\":\"object\"}",
+                            "valueType": "xs:string"
+                          }
+                        ],
+                        "semanticId": {
+                          "keys": [
+                            {
+                              "type": "GlobalReference",
+                              "value": "urn:sopl:operations:0:1:api:CancelOperation:body:meta_data"
+                            }
+                          ],
+                          "type": "ExternalReference"
+                        }
+                      },
+                      {
+                        "description": [
+                          {
+                            "language": "en",
+                            "text": "Optional; omit to let the API use its default."
+                          }
+                        ],
+                        "idShort": "termination_reason",
+                        "modelType": "Property",
+                        "qualifiers": [
+                          {
+                            "kind": "ConceptQualifier",
+                            "type": "InputRequired",
+                            "value": "false",
+                            "valueType": "xs:string"
+                          },
+                          {
+                            "kind": "ConceptQualifier",
+                            "type": "OpenApiSchema",
+                            "value": "{\"default\":\"INTERNAL_ERROR\",\"enum\":[\"NONE\",\"USER_REQUEST\",\"TIMEOUT\",\"DEPENDENCY_FAILED\",\"INTERNAL_ERROR\",\"EXTERNAL_ERROR\"],\"type\":\"string\"}",
+                            "valueType": "xs:string"
+                          }
+                        ],
+                        "semanticId": {
+                          "keys": [
+                            {
+                              "type": "GlobalReference",
+                              "value": "urn:sopl:operations:0:1:api:CancelOperation:body:termination_reason"
+                            }
+                          ],
+                          "type": "ExternalReference"
+                        },
+                        "valueType": "xs:string"
+                      }
+                    ]
+                  }
+                }
+              ],
+              "modelType": "Operation",
+              "outputVariables": [
+                {
+                  "value": {
+                    "description": [
+                      {
+                        "language": "en",
+                        "text": "HTTP status returned by the upstream API, including documented error statuses."
+                      }
+                    ],
+                    "idShort": "HttpStatusCode",
+                    "modelType": "Property",
+                    "semanticId": {
+                      "keys": [
+                        {
+                          "type": "GlobalReference",
+                          "value": "urn:sopl:operations:0:1:api:HttpStatusCode"
+                        }
+                      ],
+                      "type": "ExternalReference"
+                    },
+                    "valueType": "xs:int"
+                  }
+                },
+                {
+                  "value": {
+                    "contentType": "application/json",
+                    "description": [
+                      {
+                        "language": "en",
+                        "text": "Complete upstream JSON response. HTTP errors are not success; inspect HttpStatusCode. Adapter failures use the AAS invocation result."
+                      }
+                    ],
+                    "idShort": "Response",
+                    "modelType": "Blob",
+                    "qualifiers": [
+                      {
+                        "kind": "ConceptQualifier",
+                        "type": "OpenApiResponses",
+                        "value": "{\"200\":{\"properties\":{\"is_current_operation\":{\"type\":\"boolean\"},\"operation\":{\"properties\":{\"created_at\":{\"format\":\"date-time\",\"type\":\"string\"},\"dependencies\":{\"items\":{\"properties\":{\"created_at\":{\"format\":\"date-time\",\"type\":\"string\"},\"dependency_type\":{\"enum\":[\"FINISH_TO_START\",\"START_TO_START\"],\"type\":\"string\"},\"depends_on_operation_id\":{\"format\":\"uuid\",\"type\":\"string\"},\"id\":{\"format\":\"uuid\",\"type\":\"string\"}},\"required\":[\"id\",\"depends_on_operation_id\",\"dependency_type\",\"created_at\"],\"type\":\"object\"},\"type\":\"array\"},\"due_date\":{\"format\":\"date-time\",\"type\":\"string\"},\"finish_time\":{\"oneOf\":[{\"format\":\"date-time\",\"type\":\"string\"},{\"type\":\"null\"}]},\"id\":{\"format\":\"uuid\",\"type\":\"string\"},\"job_id\":{\"oneOf\":[{\"type\":\"string\"},{\"type\":\"null\"}]},\"outcome\":{\"type\":\"string\"},\"payload\":{\"additionalProperties\":true,\"type\":\"object\"},\"planned_duration\":{\"description\":\"Planned operation duration in milliseconds.\",\"format\":\"int64\",\"type\":\"integer\"},\"priority\":{\"type\":\"integer\"},\"release_date\":{\"format\":\"date-time\",\"type\":\"string\"},\"resource_id\":{\"type\":\"string\"},\"retry_count\":{\"type\":\"integer\"},\"start_time\":{\"oneOf\":[{\"format\":\"date-time\",\"type\":\"string\"},{\"type\":\"null\"}]},\"state\":{\"type\":\"string\"},\"termination_reason\":{\"type\":\"string\"}},\"required\":[\"id\",\"payload\",\"resource_id\",\"priority\",\"dependencies\",\"state\",\"outcome\",\"termination_reason\",\"retry_count\",\"created_at\"],\"type\":\"object\"}},\"required\":[\"operation\",\"is_current_operation\"],\"type\":\"object\"},\"400\":{\"properties\":{\"code\":{\"type\":\"string\"},\"details\":{\"additionalProperties\":true,\"type\":\"object\"},\"error\":{\"type\":\"string\"},\"message\":{\"type\":\"string\"}},\"required\":[\"error\",\"message\",\"code\"],\"type\":\"object\"},\"404\":{\"properties\":{\"code\":{\"type\":\"string\"},\"details\":{\"additionalProperties\":true,\"type\":\"object\"},\"error\":{\"type\":\"string\"},\"message\":{\"type\":\"string\"}},\"required\":[\"error\",\"message\",\"code\"],\"type\":\"object\"},\"409\":{\"properties\":{\"code\":{\"type\":\"string\"},\"details\":{\"additionalProperties\":true,\"type\":\"object\"},\"error\":{\"type\":\"string\"},\"message\":{\"type\":\"string\"}},\"required\":[\"error\",\"message\",\"code\"],\"type\":\"object\"}}",
+                        "valueType": "xs:string"
+                      }
+                    ],
+                    "semanticId": {
+                      "keys": [
+                        {
+                          "type": "GlobalReference",
+                          "value": "urn:sopl:operations:0:1:api:CancelOperation:Response"
+                        }
+                      ],
+                      "type": "ExternalReference"
+                    }
+                  }
+                }
+              ],
+              "qualifiers": [
+                {
+                  "kind": "ConceptQualifier",
+                  "type": "HttpMethod",
+                  "value": "POST",
+                  "valueType": "xs:string"
+                },
+                {
+                  "kind": "ConceptQualifier",
+                  "type": "ApiPath",
+                  "value": "/operations/{operation_id}/cancel",
+                  "valueType": "xs:string"
+                }
+              ],
+              "semanticId": {
+                "keys": [
+                  {
+                    "type": "GlobalReference",
+                    "value": "urn:sopl:operations:0:1:api:CancelOperation"
+                  }
+                ],
+                "type": "ExternalReference"
+              }
+            },
+            {
+              "description": [
+                {
+                  "language": "en",
+                  "text": "Requests application approval to complete the current RUNNING or PAUSED operation with SUCCESS or FAILURE. Requires a configured approval callback.  Requires a configured invocationDelegation endpoint; source POST /operations/{operation_id}/complete. InputRequired and OpenApiSchema qualifiers describe the input contract; the adapter must validate it."
+                }
+              ],
+              "idShort": "CompleteOperation",
+              "inputVariables": [
+                {
+                  "value": {
+                    "description": [
+                      {
+                        "language": "en",
+                        "text": "Required."
+                      }
+                    ],
+                    "idShort": "operation_id",
+                    "modelType": "Property",
+                    "qualifiers": [
+                      {
+                        "kind": "ConceptQualifier",
+                        "type": "InputRequired",
+                        "value": "true",
+                        "valueType": "xs:string"
+                      },
+                      {
+                        "kind": "ConceptQualifier",
+                        "type": "OpenApiSchema",
+                        "value": "{\"format\":\"uuid\",\"type\":\"string\"}",
+                        "valueType": "xs:string"
+                      }
+                    ],
+                    "semanticId": {
+                      "keys": [
+                        {
+                          "type": "GlobalReference",
+                          "value": "urn:sopl:operations:0:1:api:CompleteOperation:operation_id"
+                        }
+                      ],
+                      "type": "ExternalReference"
+                    },
+                    "valueType": "xs:string"
+                  }
+                },
+                {
+                  "value": {
+                    "description": [
+                      {
+                        "language": "en",
+                        "text": "Required."
+                      }
+                    ],
+                    "idShort": "body",
                     "modelType": "SubmodelElementCollection",
                     "qualifiers": [
                       {
@@ -1370,7 +2135,7 @@
                       {
                         "kind": "ConceptQualifier",
                         "type": "OpenApiSchema",
-                        "value": "{\"properties\":{\"dependencies\":{\"description\":\"Optional list of dependency descriptors evaluated by dependency_type and depends_on_operation_id.\",\"items\":{\"properties\":{\"dependency_type\":{\"enum\":[\"FINISH_TO_START\",\"START_TO_START\"],\"type\":\"string\"},\"depends_on_operation_id\":{\"format\":\"uuid\",\"type\":\"string\"}},\"required\":[\"depends_on_operation_id\",\"dependency_type\"],\"type\":\"object\"},\"type\":\"array\"},\"due_date\":{\"format\":\"date-time\",\"type\":\"string\"},\"job_id\":{\"description\":\"Optional business-level operation identifier independent from dependency links.\",\"type\":\"string\"},\"payload\":{\"additionalProperties\":true,\"type\":\"object\"},\"planned_duration\":{\"description\":\"Planned operation duration in milliseconds.\",\"format\":\"int64\",\"type\":\"integer\"},\"priority\":{\"type\":\"integer\"},\"release_date\":{\"format\":\"date-time\",\"type\":\"string\"}},\"required\":[\"payload\"],\"type\":\"object\"}",
+                        "value": "{\"example\":{\"meta_data\":{},\"outcome\":\"SUCCESS\"},\"properties\":{\"meta_data\":{\"additionalProperties\":true,\"default\":{},\"type\":\"object\"},\"outcome\":{\"enum\":[\"SUCCESS\",\"FAILURE\"],\"type\":\"string\"},\"termination_reason\":{\"description\":\"Defaults to NONE for SUCCESS (the only allowed reason), or INTERNAL_ERROR for FAILURE.\",\"enum\":[\"NONE\",\"USER_REQUEST\",\"TIMEOUT\",\"DEPENDENCY_FAILED\",\"INTERNAL_ERROR\",\"EXTERNAL_ERROR\"],\"type\":\"string\",\"x-nullable\":true}},\"required\":[\"outcome\"],\"type\":\"object\"}",
                         "valueType": "xs:string"
                       }
                     ],
@@ -1378,7 +2143,663 @@
                       "keys": [
                         {
                           "type": "GlobalReference",
-                          "value": "urn:sopl:operations:0:1:api:AddOperations:body:Item"
+                          "value": "urn:sopl:operations:0:1:api:CompleteOperation:body"
+                        }
+                      ],
+                      "type": "ExternalReference"
+                    },
+                    "value": [
+                      {
+                        "contentType": "application/json",
+                        "description": [
+                          {
+                            "language": "en",
+                            "text": "Optional; omit to let the API use its default. Supply JSON as UTF-8 bytes in an application/json Blob (base64 in AAS JSON)."
+                          }
+                        ],
+                        "idShort": "meta_data",
+                        "modelType": "Blob",
+                        "qualifiers": [
+                          {
+                            "kind": "ConceptQualifier",
+                            "type": "InputRequired",
+                            "value": "false",
+                            "valueType": "xs:string"
+                          },
+                          {
+                            "kind": "ConceptQualifier",
+                            "type": "OpenApiSchema",
+                            "value": "{\"additionalProperties\":true,\"default\":{},\"type\":\"object\"}",
+                            "valueType": "xs:string"
+                          }
+                        ],
+                        "semanticId": {
+                          "keys": [
+                            {
+                              "type": "GlobalReference",
+                              "value": "urn:sopl:operations:0:1:api:CompleteOperation:body:meta_data"
+                            }
+                          ],
+                          "type": "ExternalReference"
+                        }
+                      },
+                      {
+                        "description": [
+                          {
+                            "language": "en",
+                            "text": "Required."
+                          }
+                        ],
+                        "idShort": "outcome",
+                        "modelType": "Property",
+                        "qualifiers": [
+                          {
+                            "kind": "ConceptQualifier",
+                            "type": "InputRequired",
+                            "value": "true",
+                            "valueType": "xs:string"
+                          },
+                          {
+                            "kind": "ConceptQualifier",
+                            "type": "OpenApiSchema",
+                            "value": "{\"enum\":[\"SUCCESS\",\"FAILURE\"],\"type\":\"string\"}",
+                            "valueType": "xs:string"
+                          }
+                        ],
+                        "semanticId": {
+                          "keys": [
+                            {
+                              "type": "GlobalReference",
+                              "value": "urn:sopl:operations:0:1:api:CompleteOperation:body:outcome"
+                            }
+                          ],
+                          "type": "ExternalReference"
+                        },
+                        "valueType": "xs:string"
+                      },
+                      {
+                        "description": [
+                          {
+                            "language": "en",
+                            "text": "Defaults to NONE for SUCCESS (the only allowed reason), or INTERNAL_ERROR for FAILURE. Optional; omit to let the API use its default. Explicit null is distinct from omission."
+                          }
+                        ],
+                        "idShort": "termination_reason",
+                        "modelType": "Property",
+                        "qualifiers": [
+                          {
+                            "kind": "ConceptQualifier",
+                            "type": "InputRequired",
+                            "value": "false",
+                            "valueType": "xs:string"
+                          },
+                          {
+                            "kind": "ConceptQualifier",
+                            "type": "OpenApiSchema",
+                            "value": "{\"description\":\"Defaults to NONE for SUCCESS (the only allowed reason), or INTERNAL_ERROR for FAILURE.\",\"enum\":[\"NONE\",\"USER_REQUEST\",\"TIMEOUT\",\"DEPENDENCY_FAILED\",\"INTERNAL_ERROR\",\"EXTERNAL_ERROR\"],\"type\":\"string\",\"x-nullable\":true}",
+                            "valueType": "xs:string"
+                          }
+                        ],
+                        "semanticId": {
+                          "keys": [
+                            {
+                              "type": "GlobalReference",
+                              "value": "urn:sopl:operations:0:1:api:CompleteOperation:body:termination_reason"
+                            }
+                          ],
+                          "type": "ExternalReference"
+                        },
+                        "valueType": "xs:string"
+                      }
+                    ]
+                  }
+                }
+              ],
+              "modelType": "Operation",
+              "outputVariables": [
+                {
+                  "value": {
+                    "description": [
+                      {
+                        "language": "en",
+                        "text": "HTTP status returned by the upstream API, including documented error statuses."
+                      }
+                    ],
+                    "idShort": "HttpStatusCode",
+                    "modelType": "Property",
+                    "semanticId": {
+                      "keys": [
+                        {
+                          "type": "GlobalReference",
+                          "value": "urn:sopl:operations:0:1:api:HttpStatusCode"
+                        }
+                      ],
+                      "type": "ExternalReference"
+                    },
+                    "valueType": "xs:int"
+                  }
+                },
+                {
+                  "value": {
+                    "contentType": "application/json",
+                    "description": [
+                      {
+                        "language": "en",
+                        "text": "Complete upstream JSON response. HTTP errors are not success; inspect HttpStatusCode. Adapter failures use the AAS invocation result."
+                      }
+                    ],
+                    "idShort": "Response",
+                    "modelType": "Blob",
+                    "qualifiers": [
+                      {
+                        "kind": "ConceptQualifier",
+                        "type": "OpenApiResponses",
+                        "value": "{\"200\":{\"properties\":{\"is_current_operation\":{\"type\":\"boolean\"},\"operation\":{\"properties\":{\"created_at\":{\"format\":\"date-time\",\"type\":\"string\"},\"dependencies\":{\"items\":{\"properties\":{\"created_at\":{\"format\":\"date-time\",\"type\":\"string\"},\"dependency_type\":{\"enum\":[\"FINISH_TO_START\",\"START_TO_START\"],\"type\":\"string\"},\"depends_on_operation_id\":{\"format\":\"uuid\",\"type\":\"string\"},\"id\":{\"format\":\"uuid\",\"type\":\"string\"}},\"required\":[\"id\",\"depends_on_operation_id\",\"dependency_type\",\"created_at\"],\"type\":\"object\"},\"type\":\"array\"},\"due_date\":{\"format\":\"date-time\",\"type\":\"string\"},\"finish_time\":{\"oneOf\":[{\"format\":\"date-time\",\"type\":\"string\"},{\"type\":\"null\"}]},\"id\":{\"format\":\"uuid\",\"type\":\"string\"},\"job_id\":{\"oneOf\":[{\"type\":\"string\"},{\"type\":\"null\"}]},\"outcome\":{\"type\":\"string\"},\"payload\":{\"additionalProperties\":true,\"type\":\"object\"},\"planned_duration\":{\"description\":\"Planned operation duration in milliseconds.\",\"format\":\"int64\",\"type\":\"integer\"},\"priority\":{\"type\":\"integer\"},\"release_date\":{\"format\":\"date-time\",\"type\":\"string\"},\"resource_id\":{\"type\":\"string\"},\"retry_count\":{\"type\":\"integer\"},\"start_time\":{\"oneOf\":[{\"format\":\"date-time\",\"type\":\"string\"},{\"type\":\"null\"}]},\"state\":{\"type\":\"string\"},\"termination_reason\":{\"type\":\"string\"}},\"required\":[\"id\",\"payload\",\"resource_id\",\"priority\",\"dependencies\",\"state\",\"outcome\",\"termination_reason\",\"retry_count\",\"created_at\"],\"type\":\"object\"}},\"required\":[\"operation\",\"is_current_operation\"],\"type\":\"object\"},\"400\":{\"properties\":{\"code\":{\"type\":\"string\"},\"details\":{\"additionalProperties\":true,\"type\":\"object\"},\"error\":{\"type\":\"string\"},\"message\":{\"type\":\"string\"}},\"required\":[\"error\",\"message\",\"code\"],\"type\":\"object\"},\"404\":{\"properties\":{\"code\":{\"type\":\"string\"},\"details\":{\"additionalProperties\":true,\"type\":\"object\"},\"error\":{\"type\":\"string\"},\"message\":{\"type\":\"string\"}},\"required\":[\"error\",\"message\",\"code\"],\"type\":\"object\"},\"409\":{\"properties\":{\"code\":{\"type\":\"string\"},\"details\":{\"additionalProperties\":true,\"type\":\"object\"},\"error\":{\"type\":\"string\"},\"message\":{\"type\":\"string\"}},\"required\":[\"error\",\"message\",\"code\"],\"type\":\"object\"}}",
+                        "valueType": "xs:string"
+                      }
+                    ],
+                    "semanticId": {
+                      "keys": [
+                        {
+                          "type": "GlobalReference",
+                          "value": "urn:sopl:operations:0:1:api:CompleteOperation:Response"
+                        }
+                      ],
+                      "type": "ExternalReference"
+                    }
+                  }
+                }
+              ],
+              "qualifiers": [
+                {
+                  "kind": "ConceptQualifier",
+                  "type": "HttpMethod",
+                  "value": "POST",
+                  "valueType": "xs:string"
+                },
+                {
+                  "kind": "ConceptQualifier",
+                  "type": "ApiPath",
+                  "value": "/operations/{operation_id}/complete",
+                  "valueType": "xs:string"
+                }
+              ],
+              "semanticId": {
+                "keys": [
+                  {
+                    "type": "GlobalReference",
+                    "value": "urn:sopl:operations:0:1:api:CompleteOperation"
+                  }
+                ],
+                "type": "ExternalReference"
+              }
+            },
+            {
+              "description": [
+                {
+                  "language": "en",
+                  "text": "Requests pausing an operation. The operation must be currently running to be paused.  Requires a configured invocationDelegation endpoint; source POST /operations/{operation_id}/pause. InputRequired and OpenApiSchema qualifiers describe the input contract; the adapter must validate it."
+                }
+              ],
+              "idShort": "PauseOperation",
+              "inputVariables": [
+                {
+                  "value": {
+                    "description": [
+                      {
+                        "language": "en",
+                        "text": "Required."
+                      }
+                    ],
+                    "idShort": "operation_id",
+                    "modelType": "Property",
+                    "qualifiers": [
+                      {
+                        "kind": "ConceptQualifier",
+                        "type": "InputRequired",
+                        "value": "true",
+                        "valueType": "xs:string"
+                      },
+                      {
+                        "kind": "ConceptQualifier",
+                        "type": "OpenApiSchema",
+                        "value": "{\"format\":\"uuid\",\"type\":\"string\"}",
+                        "valueType": "xs:string"
+                      }
+                    ],
+                    "semanticId": {
+                      "keys": [
+                        {
+                          "type": "GlobalReference",
+                          "value": "urn:sopl:operations:0:1:api:PauseOperation:operation_id"
+                        }
+                      ],
+                      "type": "ExternalReference"
+                    },
+                    "valueType": "xs:string"
+                  }
+                },
+                {
+                  "value": {
+                    "description": [
+                      {
+                        "language": "en",
+                        "text": "Optional; omit to let the API use its default."
+                      }
+                    ],
+                    "idShort": "body",
+                    "modelType": "SubmodelElementCollection",
+                    "qualifiers": [
+                      {
+                        "kind": "ConceptQualifier",
+                        "type": "InputRequired",
+                        "value": "false",
+                        "valueType": "xs:string"
+                      },
+                      {
+                        "kind": "ConceptQualifier",
+                        "type": "OpenApiSchema",
+                        "value": "{\"example\":{\"meta_data\":{}},\"properties\":{\"meta_data\":{\"additionalProperties\":true,\"default\":{},\"example\":{},\"type\":\"object\"}},\"type\":\"object\"}",
+                        "valueType": "xs:string"
+                      }
+                    ],
+                    "semanticId": {
+                      "keys": [
+                        {
+                          "type": "GlobalReference",
+                          "value": "urn:sopl:operations:0:1:api:PauseOperation:body"
+                        }
+                      ],
+                      "type": "ExternalReference"
+                    },
+                    "value": [
+                      {
+                        "contentType": "application/json",
+                        "description": [
+                          {
+                            "language": "en",
+                            "text": "Optional; omit to let the API use its default. Supply JSON as UTF-8 bytes in an application/json Blob (base64 in AAS JSON)."
+                          }
+                        ],
+                        "idShort": "meta_data",
+                        "modelType": "Blob",
+                        "qualifiers": [
+                          {
+                            "kind": "ConceptQualifier",
+                            "type": "InputRequired",
+                            "value": "false",
+                            "valueType": "xs:string"
+                          },
+                          {
+                            "kind": "ConceptQualifier",
+                            "type": "OpenApiSchema",
+                            "value": "{\"additionalProperties\":true,\"default\":{},\"example\":{},\"type\":\"object\"}",
+                            "valueType": "xs:string"
+                          }
+                        ],
+                        "semanticId": {
+                          "keys": [
+                            {
+                              "type": "GlobalReference",
+                              "value": "urn:sopl:operations:0:1:api:PauseOperation:body:meta_data"
+                            }
+                          ],
+                          "type": "ExternalReference"
+                        }
+                      }
+                    ]
+                  }
+                }
+              ],
+              "modelType": "Operation",
+              "outputVariables": [
+                {
+                  "value": {
+                    "description": [
+                      {
+                        "language": "en",
+                        "text": "HTTP status returned by the upstream API, including documented error statuses."
+                      }
+                    ],
+                    "idShort": "HttpStatusCode",
+                    "modelType": "Property",
+                    "semanticId": {
+                      "keys": [
+                        {
+                          "type": "GlobalReference",
+                          "value": "urn:sopl:operations:0:1:api:HttpStatusCode"
+                        }
+                      ],
+                      "type": "ExternalReference"
+                    },
+                    "valueType": "xs:int"
+                  }
+                },
+                {
+                  "value": {
+                    "contentType": "application/json",
+                    "description": [
+                      {
+                        "language": "en",
+                        "text": "Complete upstream JSON response. HTTP errors are not success; inspect HttpStatusCode. Adapter failures use the AAS invocation result."
+                      }
+                    ],
+                    "idShort": "Response",
+                    "modelType": "Blob",
+                    "qualifiers": [
+                      {
+                        "kind": "ConceptQualifier",
+                        "type": "OpenApiResponses",
+                        "value": "{\"200\":{\"properties\":{\"is_current_operation\":{\"type\":\"boolean\"},\"operation\":{\"properties\":{\"created_at\":{\"format\":\"date-time\",\"type\":\"string\"},\"dependencies\":{\"items\":{\"properties\":{\"created_at\":{\"format\":\"date-time\",\"type\":\"string\"},\"dependency_type\":{\"enum\":[\"FINISH_TO_START\",\"START_TO_START\"],\"type\":\"string\"},\"depends_on_operation_id\":{\"format\":\"uuid\",\"type\":\"string\"},\"id\":{\"format\":\"uuid\",\"type\":\"string\"}},\"required\":[\"id\",\"depends_on_operation_id\",\"dependency_type\",\"created_at\"],\"type\":\"object\"},\"type\":\"array\"},\"due_date\":{\"format\":\"date-time\",\"type\":\"string\"},\"finish_time\":{\"oneOf\":[{\"format\":\"date-time\",\"type\":\"string\"},{\"type\":\"null\"}]},\"id\":{\"format\":\"uuid\",\"type\":\"string\"},\"job_id\":{\"oneOf\":[{\"type\":\"string\"},{\"type\":\"null\"}]},\"outcome\":{\"type\":\"string\"},\"payload\":{\"additionalProperties\":true,\"type\":\"object\"},\"planned_duration\":{\"description\":\"Planned operation duration in milliseconds.\",\"format\":\"int64\",\"type\":\"integer\"},\"priority\":{\"type\":\"integer\"},\"release_date\":{\"format\":\"date-time\",\"type\":\"string\"},\"resource_id\":{\"type\":\"string\"},\"retry_count\":{\"type\":\"integer\"},\"start_time\":{\"oneOf\":[{\"format\":\"date-time\",\"type\":\"string\"},{\"type\":\"null\"}]},\"state\":{\"type\":\"string\"},\"termination_reason\":{\"type\":\"string\"}},\"required\":[\"id\",\"payload\",\"resource_id\",\"priority\",\"dependencies\",\"state\",\"outcome\",\"termination_reason\",\"retry_count\",\"created_at\"],\"type\":\"object\"}},\"required\":[\"operation\",\"is_current_operation\"],\"type\":\"object\"},\"400\":{\"properties\":{\"code\":{\"type\":\"string\"},\"details\":{\"additionalProperties\":true,\"type\":\"object\"},\"error\":{\"type\":\"string\"},\"message\":{\"type\":\"string\"}},\"required\":[\"error\",\"message\",\"code\"],\"type\":\"object\"},\"404\":{\"properties\":{\"code\":{\"type\":\"string\"},\"details\":{\"additionalProperties\":true,\"type\":\"object\"},\"error\":{\"type\":\"string\"},\"message\":{\"type\":\"string\"}},\"required\":[\"error\",\"message\",\"code\"],\"type\":\"object\"},\"409\":{\"properties\":{\"code\":{\"type\":\"string\"},\"details\":{\"additionalProperties\":true,\"type\":\"object\"},\"error\":{\"type\":\"string\"},\"message\":{\"type\":\"string\"}},\"required\":[\"error\",\"message\",\"code\"],\"type\":\"object\"}}",
+                        "valueType": "xs:string"
+                      }
+                    ],
+                    "semanticId": {
+                      "keys": [
+                        {
+                          "type": "GlobalReference",
+                          "value": "urn:sopl:operations:0:1:api:PauseOperation:Response"
+                        }
+                      ],
+                      "type": "ExternalReference"
+                    }
+                  }
+                }
+              ],
+              "qualifiers": [
+                {
+                  "kind": "ConceptQualifier",
+                  "type": "HttpMethod",
+                  "value": "POST",
+                  "valueType": "xs:string"
+                },
+                {
+                  "kind": "ConceptQualifier",
+                  "type": "ApiPath",
+                  "value": "/operations/{operation_id}/pause",
+                  "valueType": "xs:string"
+                }
+              ],
+              "semanticId": {
+                "keys": [
+                  {
+                    "type": "GlobalReference",
+                    "value": "urn:sopl:operations:0:1:api:PauseOperation"
+                  }
+                ],
+                "type": "ExternalReference"
+              }
+            },
+            {
+              "description": [
+                {
+                  "language": "en",
+                  "text": "Requests resuming of an paused operation.  Requires a configured invocationDelegation endpoint; source POST /operations/{operation_id}/resume. InputRequired and OpenApiSchema qualifiers describe the input contract; the adapter must validate it."
+                }
+              ],
+              "idShort": "ResumeOperation",
+              "inputVariables": [
+                {
+                  "value": {
+                    "description": [
+                      {
+                        "language": "en",
+                        "text": "Required."
+                      }
+                    ],
+                    "idShort": "operation_id",
+                    "modelType": "Property",
+                    "qualifiers": [
+                      {
+                        "kind": "ConceptQualifier",
+                        "type": "InputRequired",
+                        "value": "true",
+                        "valueType": "xs:string"
+                      },
+                      {
+                        "kind": "ConceptQualifier",
+                        "type": "OpenApiSchema",
+                        "value": "{\"format\":\"uuid\",\"type\":\"string\"}",
+                        "valueType": "xs:string"
+                      }
+                    ],
+                    "semanticId": {
+                      "keys": [
+                        {
+                          "type": "GlobalReference",
+                          "value": "urn:sopl:operations:0:1:api:ResumeOperation:operation_id"
+                        }
+                      ],
+                      "type": "ExternalReference"
+                    },
+                    "valueType": "xs:string"
+                  }
+                },
+                {
+                  "value": {
+                    "description": [
+                      {
+                        "language": "en",
+                        "text": "Optional; omit to let the API use its default."
+                      }
+                    ],
+                    "idShort": "body",
+                    "modelType": "SubmodelElementCollection",
+                    "qualifiers": [
+                      {
+                        "kind": "ConceptQualifier",
+                        "type": "InputRequired",
+                        "value": "false",
+                        "valueType": "xs:string"
+                      },
+                      {
+                        "kind": "ConceptQualifier",
+                        "type": "OpenApiSchema",
+                        "value": "{\"example\":{\"meta_data\":{}},\"properties\":{\"meta_data\":{\"additionalProperties\":true,\"default\":{},\"example\":{},\"type\":\"object\"}},\"type\":\"object\"}",
+                        "valueType": "xs:string"
+                      }
+                    ],
+                    "semanticId": {
+                      "keys": [
+                        {
+                          "type": "GlobalReference",
+                          "value": "urn:sopl:operations:0:1:api:ResumeOperation:body"
+                        }
+                      ],
+                      "type": "ExternalReference"
+                    },
+                    "value": [
+                      {
+                        "contentType": "application/json",
+                        "description": [
+                          {
+                            "language": "en",
+                            "text": "Optional; omit to let the API use its default. Supply JSON as UTF-8 bytes in an application/json Blob (base64 in AAS JSON)."
+                          }
+                        ],
+                        "idShort": "meta_data",
+                        "modelType": "Blob",
+                        "qualifiers": [
+                          {
+                            "kind": "ConceptQualifier",
+                            "type": "InputRequired",
+                            "value": "false",
+                            "valueType": "xs:string"
+                          },
+                          {
+                            "kind": "ConceptQualifier",
+                            "type": "OpenApiSchema",
+                            "value": "{\"additionalProperties\":true,\"default\":{},\"example\":{},\"type\":\"object\"}",
+                            "valueType": "xs:string"
+                          }
+                        ],
+                        "semanticId": {
+                          "keys": [
+                            {
+                              "type": "GlobalReference",
+                              "value": "urn:sopl:operations:0:1:api:ResumeOperation:body:meta_data"
+                            }
+                          ],
+                          "type": "ExternalReference"
+                        }
+                      }
+                    ]
+                  }
+                }
+              ],
+              "modelType": "Operation",
+              "outputVariables": [
+                {
+                  "value": {
+                    "description": [
+                      {
+                        "language": "en",
+                        "text": "HTTP status returned by the upstream API, including documented error statuses."
+                      }
+                    ],
+                    "idShort": "HttpStatusCode",
+                    "modelType": "Property",
+                    "semanticId": {
+                      "keys": [
+                        {
+                          "type": "GlobalReference",
+                          "value": "urn:sopl:operations:0:1:api:HttpStatusCode"
+                        }
+                      ],
+                      "type": "ExternalReference"
+                    },
+                    "valueType": "xs:int"
+                  }
+                },
+                {
+                  "value": {
+                    "contentType": "application/json",
+                    "description": [
+                      {
+                        "language": "en",
+                        "text": "Complete upstream JSON response. HTTP errors are not success; inspect HttpStatusCode. Adapter failures use the AAS invocation result."
+                      }
+                    ],
+                    "idShort": "Response",
+                    "modelType": "Blob",
+                    "qualifiers": [
+                      {
+                        "kind": "ConceptQualifier",
+                        "type": "OpenApiResponses",
+                        "value": "{\"200\":{\"properties\":{\"is_current_operation\":{\"type\":\"boolean\"},\"operation\":{\"properties\":{\"created_at\":{\"format\":\"date-time\",\"type\":\"string\"},\"dependencies\":{\"items\":{\"properties\":{\"created_at\":{\"format\":\"date-time\",\"type\":\"string\"},\"dependency_type\":{\"enum\":[\"FINISH_TO_START\",\"START_TO_START\"],\"type\":\"string\"},\"depends_on_operation_id\":{\"format\":\"uuid\",\"type\":\"string\"},\"id\":{\"format\":\"uuid\",\"type\":\"string\"}},\"required\":[\"id\",\"depends_on_operation_id\",\"dependency_type\",\"created_at\"],\"type\":\"object\"},\"type\":\"array\"},\"due_date\":{\"format\":\"date-time\",\"type\":\"string\"},\"finish_time\":{\"oneOf\":[{\"format\":\"date-time\",\"type\":\"string\"},{\"type\":\"null\"}]},\"id\":{\"format\":\"uuid\",\"type\":\"string\"},\"job_id\":{\"oneOf\":[{\"type\":\"string\"},{\"type\":\"null\"}]},\"outcome\":{\"type\":\"string\"},\"payload\":{\"additionalProperties\":true,\"type\":\"object\"},\"planned_duration\":{\"description\":\"Planned operation duration in milliseconds.\",\"format\":\"int64\",\"type\":\"integer\"},\"priority\":{\"type\":\"integer\"},\"release_date\":{\"format\":\"date-time\",\"type\":\"string\"},\"resource_id\":{\"type\":\"string\"},\"retry_count\":{\"type\":\"integer\"},\"start_time\":{\"oneOf\":[{\"format\":\"date-time\",\"type\":\"string\"},{\"type\":\"null\"}]},\"state\":{\"type\":\"string\"},\"termination_reason\":{\"type\":\"string\"}},\"required\":[\"id\",\"payload\",\"resource_id\",\"priority\",\"dependencies\",\"state\",\"outcome\",\"termination_reason\",\"retry_count\",\"created_at\"],\"type\":\"object\"}},\"required\":[\"operation\",\"is_current_operation\"],\"type\":\"object\"},\"400\":{\"properties\":{\"code\":{\"type\":\"string\"},\"details\":{\"additionalProperties\":true,\"type\":\"object\"},\"error\":{\"type\":\"string\"},\"message\":{\"type\":\"string\"}},\"required\":[\"error\",\"message\",\"code\"],\"type\":\"object\"},\"404\":{\"properties\":{\"code\":{\"type\":\"string\"},\"details\":{\"additionalProperties\":true,\"type\":\"object\"},\"error\":{\"type\":\"string\"},\"message\":{\"type\":\"string\"}},\"required\":[\"error\",\"message\",\"code\"],\"type\":\"object\"},\"409\":{\"properties\":{\"code\":{\"type\":\"string\"},\"details\":{\"additionalProperties\":true,\"type\":\"object\"},\"error\":{\"type\":\"string\"},\"message\":{\"type\":\"string\"}},\"required\":[\"error\",\"message\",\"code\"],\"type\":\"object\"}}",
+                        "valueType": "xs:string"
+                      }
+                    ],
+                    "semanticId": {
+                      "keys": [
+                        {
+                          "type": "GlobalReference",
+                          "value": "urn:sopl:operations:0:1:api:ResumeOperation:Response"
+                        }
+                      ],
+                      "type": "ExternalReference"
+                    }
+                  }
+                }
+              ],
+              "qualifiers": [
+                {
+                  "kind": "ConceptQualifier",
+                  "type": "HttpMethod",
+                  "value": "POST",
+                  "valueType": "xs:string"
+                },
+                {
+                  "kind": "ConceptQualifier",
+                  "type": "ApiPath",
+                  "value": "/operations/{operation_id}/resume",
+                  "valueType": "xs:string"
+                }
+              ],
+              "semanticId": {
+                "keys": [
+                  {
+                    "type": "GlobalReference",
+                    "value": "urn:sopl:operations:0:1:api:ResumeOperation"
+                  }
+                ],
+                "type": "ExternalReference"
+              }
+            },
+            {
+              "description": [
+                {
+                  "language": "en",
+                  "text": "Updates payload or scheduling fields on a QUEUED or PAUSED operation. Lifecycle fields and completed operations cannot be updated.  Requires a configured invocationDelegation endpoint; source POST /operations/{operation_id}/update. InputRequired and OpenApiSchema qualifiers describe the input contract; the adapter must validate it."
+                }
+              ],
+              "idShort": "UpdateOperation",
+              "inputVariables": [
+                {
+                  "value": {
+                    "description": [
+                      {
+                        "language": "en",
+                        "text": "Required."
+                      }
+                    ],
+                    "idShort": "operation_id",
+                    "modelType": "Property",
+                    "qualifiers": [
+                      {
+                        "kind": "ConceptQualifier",
+                        "type": "InputRequired",
+                        "value": "true",
+                        "valueType": "xs:string"
+                      },
+                      {
+                        "kind": "ConceptQualifier",
+                        "type": "OpenApiSchema",
+                        "value": "{\"format\":\"uuid\",\"type\":\"string\"}",
+                        "valueType": "xs:string"
+                      }
+                    ],
+                    "semanticId": {
+                      "keys": [
+                        {
+                          "type": "GlobalReference",
+                          "value": "urn:sopl:operations:0:1:api:UpdateOperation:operation_id"
+                        }
+                      ],
+                      "type": "ExternalReference"
+                    },
+                    "valueType": "xs:string"
+                  }
+                },
+                {
+                  "value": {
+                    "description": [
+                      {
+                        "language": "en",
+                        "text": "Partial payload or scheduling updates. Only QUEUED and PAUSED operations may be changed; lifecycle fields are read-only. Required."
+                      }
+                    ],
+                    "idShort": "body",
+                    "modelType": "SubmodelElementCollection",
+                    "qualifiers": [
+                      {
+                        "kind": "ConceptQualifier",
+                        "type": "InputRequired",
+                        "value": "true",
+                        "valueType": "xs:string"
+                      },
+                      {
+                        "kind": "ConceptQualifier",
+                        "type": "OpenApiSchema",
+                        "value": "{\"additionalProperties\":false,\"description\":\"Partial payload or scheduling updates. Only QUEUED and PAUSED operations may be changed; lifecycle fields are read-only.\",\"example\":{\"payload\":{\"task\":\"updated\"},\"priority\":2},\"properties\":{\"dependencies\":{\"items\":{\"properties\":{\"created_at\":{\"format\":\"date-time\",\"type\":\"string\"},\"dependency_type\":{\"enum\":[\"FINISH_TO_START\",\"START_TO_START\"],\"type\":\"string\"},\"depends_on_operation_id\":{\"format\":\"uuid\",\"type\":\"string\"},\"id\":{\"format\":\"uuid\",\"type\":\"string\"}},\"required\":[\"id\",\"depends_on_operation_id\",\"dependency_type\",\"created_at\"],\"type\":\"object\"},\"type\":\"array\"},\"due_date\":{\"format\":\"date-time\",\"type\":\"string\",\"x-nullable\":true},\"payload\":{\"additionalProperties\":true,\"type\":\"object\"},\"planned_duration\":{\"description\":\"Planned operation duration in milliseconds.\",\"format\":\"int64\",\"type\":\"integer\",\"x-nullable\":true},\"priority\":{\"type\":\"integer\"},\"release_date\":{\"format\":\"date-time\",\"type\":\"string\",\"x-nullable\":true}},\"type\":\"object\"}",
+                        "valueType": "xs:string"
+                      }
+                    ],
+                    "semanticId": {
+                      "keys": [
+                        {
+                          "type": "GlobalReference",
+                          "value": "urn:sopl:operations:0:1:api:UpdateOperation:body"
                         }
                       ],
                       "type": "ExternalReference"
@@ -1388,7 +2809,7 @@
                         "description": [
                           {
                             "language": "en",
-                            "text": "Optional list of dependency descriptors evaluated by dependency_type and depends_on_operation_id. Optional; omit to let the API use its default. Signature contains one schema prototype; replace it with the actual supplied items."
+                            "text": "Optional; omit to let the API use its default. Signature contains one schema prototype; replace it with the actual supplied items."
                           }
                         ],
                         "idShort": "dependencies",
@@ -1404,7 +2825,7 @@
                           {
                             "kind": "ConceptQualifier",
                             "type": "OpenApiSchema",
-                            "value": "{\"description\":\"Optional list of dependency descriptors evaluated by dependency_type and depends_on_operation_id.\",\"items\":{\"properties\":{\"dependency_type\":{\"enum\":[\"FINISH_TO_START\",\"START_TO_START\"],\"type\":\"string\"},\"depends_on_operation_id\":{\"format\":\"uuid\",\"type\":\"string\"}},\"required\":[\"depends_on_operation_id\",\"dependency_type\"],\"type\":\"object\"},\"type\":\"array\"}",
+                            "value": "{\"items\":{\"properties\":{\"created_at\":{\"format\":\"date-time\",\"type\":\"string\"},\"dependency_type\":{\"enum\":[\"FINISH_TO_START\",\"START_TO_START\"],\"type\":\"string\"},\"depends_on_operation_id\":{\"format\":\"uuid\",\"type\":\"string\"},\"id\":{\"format\":\"uuid\",\"type\":\"string\"}},\"required\":[\"id\",\"depends_on_operation_id\",\"dependency_type\",\"created_at\"],\"type\":\"object\"},\"type\":\"array\"}",
                             "valueType": "xs:string"
                           }
                         ],
@@ -1412,7 +2833,7 @@
                           "keys": [
                             {
                               "type": "GlobalReference",
-                              "value": "urn:sopl:operations:0:1:api:AddOperations:body:Item:dependencies"
+                              "value": "urn:sopl:operations:0:1:api:UpdateOperation:body:dependencies"
                             }
                           ],
                           "type": "ExternalReference"
@@ -1421,7 +2842,7 @@
                           "keys": [
                             {
                               "type": "GlobalReference",
-                              "value": "urn:sopl:operations:0:1:api:AddOperations:body:Item:dependencies:Item"
+                              "value": "urn:sopl:operations:0:1:api:UpdateOperation:body:dependencies:Item"
                             }
                           ],
                           "type": "ExternalReference"
@@ -1446,7 +2867,7 @@
                               {
                                 "kind": "ConceptQualifier",
                                 "type": "OpenApiSchema",
-                                "value": "{\"properties\":{\"dependency_type\":{\"enum\":[\"FINISH_TO_START\",\"START_TO_START\"],\"type\":\"string\"},\"depends_on_operation_id\":{\"format\":\"uuid\",\"type\":\"string\"}},\"required\":[\"depends_on_operation_id\",\"dependency_type\"],\"type\":\"object\"}",
+                                "value": "{\"properties\":{\"created_at\":{\"format\":\"date-time\",\"type\":\"string\"},\"dependency_type\":{\"enum\":[\"FINISH_TO_START\",\"START_TO_START\"],\"type\":\"string\"},\"depends_on_operation_id\":{\"format\":\"uuid\",\"type\":\"string\"},\"id\":{\"format\":\"uuid\",\"type\":\"string\"}},\"required\":[\"id\",\"depends_on_operation_id\",\"dependency_type\",\"created_at\"],\"type\":\"object\"}",
                                 "valueType": "xs:string"
                               }
                             ],
@@ -1454,12 +2875,46 @@
                               "keys": [
                                 {
                                   "type": "GlobalReference",
-                                  "value": "urn:sopl:operations:0:1:api:AddOperations:body:Item:dependencies:Item"
+                                  "value": "urn:sopl:operations:0:1:api:UpdateOperation:body:dependencies:Item"
                                 }
                               ],
                               "type": "ExternalReference"
                             },
                             "value": [
+                              {
+                                "description": [
+                                  {
+                                    "language": "en",
+                                    "text": "Required."
+                                  }
+                                ],
+                                "idShort": "created_at",
+                                "modelType": "Property",
+                                "qualifiers": [
+                                  {
+                                    "kind": "ConceptQualifier",
+                                    "type": "InputRequired",
+                                    "value": "true",
+                                    "valueType": "xs:string"
+                                  },
+                                  {
+                                    "kind": "ConceptQualifier",
+                                    "type": "OpenApiSchema",
+                                    "value": "{\"format\":\"date-time\",\"type\":\"string\"}",
+                                    "valueType": "xs:string"
+                                  }
+                                ],
+                                "semanticId": {
+                                  "keys": [
+                                    {
+                                      "type": "GlobalReference",
+                                      "value": "urn:sopl:operations:0:1:api:UpdateOperation:body:dependencies:Item:created_at"
+                                    }
+                                  ],
+                                  "type": "ExternalReference"
+                                },
+                                "valueType": "xs:string"
+                              },
                               {
                                 "description": [
                                   {
@@ -1487,7 +2942,7 @@
                                   "keys": [
                                     {
                                       "type": "GlobalReference",
-                                      "value": "urn:sopl:operations:0:1:api:AddOperations:body:Item:dependencies:Item:dependency_type"
+                                      "value": "urn:sopl:operations:0:1:api:UpdateOperation:body:dependencies:Item:dependency_type"
                                     }
                                   ],
                                   "type": "ExternalReference"
@@ -1521,7 +2976,41 @@
                                   "keys": [
                                     {
                                       "type": "GlobalReference",
-                                      "value": "urn:sopl:operations:0:1:api:AddOperations:body:Item:dependencies:Item:depends_on_operation_id"
+                                      "value": "urn:sopl:operations:0:1:api:UpdateOperation:body:dependencies:Item:depends_on_operation_id"
+                                    }
+                                  ],
+                                  "type": "ExternalReference"
+                                },
+                                "valueType": "xs:string"
+                              },
+                              {
+                                "description": [
+                                  {
+                                    "language": "en",
+                                    "text": "Required."
+                                  }
+                                ],
+                                "idShort": "id",
+                                "modelType": "Property",
+                                "qualifiers": [
+                                  {
+                                    "kind": "ConceptQualifier",
+                                    "type": "InputRequired",
+                                    "value": "true",
+                                    "valueType": "xs:string"
+                                  },
+                                  {
+                                    "kind": "ConceptQualifier",
+                                    "type": "OpenApiSchema",
+                                    "value": "{\"format\":\"uuid\",\"type\":\"string\"}",
+                                    "valueType": "xs:string"
+                                  }
+                                ],
+                                "semanticId": {
+                                  "keys": [
+                                    {
+                                      "type": "GlobalReference",
+                                      "value": "urn:sopl:operations:0:1:api:UpdateOperation:body:dependencies:Item:id"
                                     }
                                   ],
                                   "type": "ExternalReference"
@@ -1536,7 +3025,7 @@
                         "description": [
                           {
                             "language": "en",
-                            "text": "Optional; omit to let the API use its default."
+                            "text": "Optional; omit to let the API use its default. Explicit null is distinct from omission."
                           }
                         ],
                         "idShort": "due_date",
@@ -1551,7 +3040,7 @@
                           {
                             "kind": "ConceptQualifier",
                             "type": "OpenApiSchema",
-                            "value": "{\"format\":\"date-time\",\"type\":\"string\"}",
+                            "value": "{\"format\":\"date-time\",\"type\":\"string\",\"x-nullable\":true}",
                             "valueType": "xs:string"
                           }
                         ],
@@ -1559,41 +3048,7 @@
                           "keys": [
                             {
                               "type": "GlobalReference",
-                              "value": "urn:sopl:operations:0:1:api:AddOperations:body:Item:due_date"
-                            }
-                          ],
-                          "type": "ExternalReference"
-                        },
-                        "valueType": "xs:string"
-                      },
-                      {
-                        "description": [
-                          {
-                            "language": "en",
-                            "text": "Optional business-level operation identifier independent from dependency links. Optional; omit to let the API use its default."
-                          }
-                        ],
-                        "idShort": "job_id",
-                        "modelType": "Property",
-                        "qualifiers": [
-                          {
-                            "kind": "ConceptQualifier",
-                            "type": "InputRequired",
-                            "value": "false",
-                            "valueType": "xs:string"
-                          },
-                          {
-                            "kind": "ConceptQualifier",
-                            "type": "OpenApiSchema",
-                            "value": "{\"description\":\"Optional business-level operation identifier independent from dependency links.\",\"type\":\"string\"}",
-                            "valueType": "xs:string"
-                          }
-                        ],
-                        "semanticId": {
-                          "keys": [
-                            {
-                              "type": "GlobalReference",
-                              "value": "urn:sopl:operations:0:1:api:AddOperations:body:Item:job_id"
+                              "value": "urn:sopl:operations:0:1:api:UpdateOperation:body:due_date"
                             }
                           ],
                           "type": "ExternalReference"
@@ -1605,7 +3060,7 @@
                         "description": [
                           {
                             "language": "en",
-                            "text": "Required. Supply JSON as UTF-8 bytes in an application/json Blob (base64 in AAS JSON)."
+                            "text": "Optional; omit to let the API use its default. Supply JSON as UTF-8 bytes in an application/json Blob (base64 in AAS JSON)."
                           }
                         ],
                         "idShort": "payload",
@@ -1614,7 +3069,7 @@
                           {
                             "kind": "ConceptQualifier",
                             "type": "InputRequired",
-                            "value": "true",
+                            "value": "false",
                             "valueType": "xs:string"
                           },
                           {
@@ -1628,7 +3083,7 @@
                           "keys": [
                             {
                               "type": "GlobalReference",
-                              "value": "urn:sopl:operations:0:1:api:AddOperations:body:Item:payload"
+                              "value": "urn:sopl:operations:0:1:api:UpdateOperation:body:payload"
                             }
                           ],
                           "type": "ExternalReference"
@@ -1638,7 +3093,7 @@
                         "description": [
                           {
                             "language": "en",
-                            "text": "Planned operation duration in milliseconds. Optional; omit to let the API use its default."
+                            "text": "Planned operation duration in milliseconds. Optional; omit to let the API use its default. Explicit null is distinct from omission."
                           }
                         ],
                         "idShort": "planned_duration",
@@ -1653,7 +3108,7 @@
                           {
                             "kind": "ConceptQualifier",
                             "type": "OpenApiSchema",
-                            "value": "{\"description\":\"Planned operation duration in milliseconds.\",\"format\":\"int64\",\"type\":\"integer\"}",
+                            "value": "{\"description\":\"Planned operation duration in milliseconds.\",\"format\":\"int64\",\"type\":\"integer\",\"x-nullable\":true}",
                             "valueType": "xs:string"
                           }
                         ],
@@ -1661,7 +3116,7 @@
                           "keys": [
                             {
                               "type": "GlobalReference",
-                              "value": "urn:sopl:operations:0:1:api:AddOperations:body:Item:planned_duration"
+                              "value": "urn:sopl:operations:0:1:api:UpdateOperation:body:planned_duration"
                             }
                           ],
                           "type": "ExternalReference"
@@ -1695,7 +3150,7 @@
                           "keys": [
                             {
                               "type": "GlobalReference",
-                              "value": "urn:sopl:operations:0:1:api:AddOperations:body:Item:priority"
+                              "value": "urn:sopl:operations:0:1:api:UpdateOperation:body:priority"
                             }
                           ],
                           "type": "ExternalReference"
@@ -1706,7 +3161,7 @@
                         "description": [
                           {
                             "language": "en",
-                            "text": "Optional; omit to let the API use its default."
+                            "text": "Optional; omit to let the API use its default. Explicit null is distinct from omission."
                           }
                         ],
                         "idShort": "release_date",
@@ -1721,7 +3176,7 @@
                           {
                             "kind": "ConceptQualifier",
                             "type": "OpenApiSchema",
-                            "value": "{\"format\":\"date-time\",\"type\":\"string\"}",
+                            "value": "{\"format\":\"date-time\",\"type\":\"string\",\"x-nullable\":true}",
                             "valueType": "xs:string"
                           }
                         ],
@@ -1729,7 +3184,7 @@
                           "keys": [
                             {
                               "type": "GlobalReference",
-                              "value": "urn:sopl:operations:0:1:api:AddOperations:body:Item:release_date"
+                              "value": "urn:sopl:operations:0:1:api:UpdateOperation:body:release_date"
                             }
                           ],
                           "type": "ExternalReference"
@@ -1738,189 +3193,48 @@
                       }
                     ]
                   }
-                ]
-              }
-            }
-          ],
-          "modelType": "Operation",
-          "outputVariables": [
-            {
-              "value": {
-                "description": [
-                  {
-                    "language": "en",
-                    "text": "HTTP status returned by the upstream API, including documented error statuses."
-                  }
-                ],
-                "idShort": "HttpStatusCode",
-                "modelType": "Property",
-                "semanticId": {
-                  "keys": [
-                    {
-                      "type": "GlobalReference",
-                      "value": "urn:sopl:operations:0:1:api:HttpStatusCode"
-                    }
-                  ],
-                  "type": "ExternalReference"
-                },
-                "valueType": "xs:int"
-              }
-            },
-            {
-              "value": {
-                "contentType": "application/json",
-                "description": [
-                  {
-                    "language": "en",
-                    "text": "Complete upstream JSON response. HTTP errors are not success; inspect HttpStatusCode. Adapter failures use the AAS invocation result."
-                  }
-                ],
-                "idShort": "Response",
-                "modelType": "Blob",
-                "qualifiers": [
-                  {
-                    "kind": "ConceptQualifier",
-                    "type": "OpenApiResponses",
-                    "value": "{\"201\":{\"items\":{\"properties\":{\"is_current_operation\":{\"type\":\"boolean\"},\"operation\":{\"properties\":{\"created_at\":{\"format\":\"date-time\",\"type\":\"string\"},\"dependencies\":{\"items\":{\"properties\":{\"created_at\":{\"format\":\"date-time\",\"type\":\"string\"},\"dependency_type\":{\"enum\":[\"FINISH_TO_START\",\"START_TO_START\"],\"type\":\"string\"},\"depends_on_operation_id\":{\"format\":\"uuid\",\"type\":\"string\"},\"id\":{\"format\":\"uuid\",\"type\":\"string\"}},\"required\":[\"id\",\"depends_on_operation_id\",\"dependency_type\",\"created_at\"],\"type\":\"object\"},\"type\":\"array\"},\"due_date\":{\"format\":\"date-time\",\"type\":\"string\"},\"finish_time\":{\"oneOf\":[{\"format\":\"date-time\",\"type\":\"string\"},{\"type\":\"null\"}]},\"id\":{\"format\":\"uuid\",\"type\":\"string\"},\"job_id\":{\"oneOf\":[{\"type\":\"string\"},{\"type\":\"null\"}]},\"outcome\":{\"type\":\"string\"},\"payload\":{\"additionalProperties\":true,\"type\":\"object\"},\"planned_duration\":{\"description\":\"Planned operation duration in milliseconds.\",\"format\":\"int64\",\"type\":\"integer\"},\"priority\":{\"type\":\"integer\"},\"release_date\":{\"format\":\"date-time\",\"type\":\"string\"},\"resource_id\":{\"type\":\"string\"},\"retry_count\":{\"type\":\"integer\"},\"start_time\":{\"oneOf\":[{\"format\":\"date-time\",\"type\":\"string\"},{\"type\":\"null\"}]},\"state\":{\"type\":\"string\"},\"termination_reason\":{\"type\":\"string\"}},\"required\":[\"id\",\"payload\",\"resource_id\",\"priority\",\"dependencies\",\"state\",\"outcome\",\"termination_reason\",\"retry_count\",\"created_at\"],\"type\":\"object\"}},\"required\":[\"operation\",\"is_current_operation\"],\"type\":\"object\"},\"type\":\"array\"},\"400\":{\"properties\":{\"code\":{\"type\":\"string\"},\"details\":{\"additionalProperties\":true,\"type\":\"object\"},\"error\":{\"type\":\"string\"},\"message\":{\"type\":\"string\"}},\"required\":[\"error\",\"message\",\"code\"],\"type\":\"object\"}}",
-                    "valueType": "xs:string"
-                  }
-                ],
-                "semanticId": {
-                  "keys": [
-                    {
-                      "type": "GlobalReference",
-                      "value": "urn:sopl:operations:0:1:api:AddOperations:Response"
-                    }
-                  ],
-                  "type": "ExternalReference"
                 }
-              }
-            }
-          ],
-          "qualifiers": [
-            {
-              "kind": "ConceptQualifier",
-              "type": "HttpMethod",
-              "value": "POST",
-              "valueType": "xs:string"
-            },
-            {
-              "kind": "ConceptQualifier",
-              "type": "ApiPath",
-              "value": "/operations/add",
-              "valueType": "xs:string"
-            }
-          ],
-          "semanticId": {
-            "keys": [
-              {
-                "type": "GlobalReference",
-                "value": "urn:sopl:operations:0:1:api:AddOperations"
-              }
-            ],
-            "type": "ExternalReference"
-          }
-        },
-        {
-          "description": [
-            {
-              "language": "en",
-              "text": "Requests cancellation of a operation.  Requires a configured invocationDelegation endpoint; source POST /operations/{operation_id}/cancel. InputRequired and OpenApiSchema qualifiers describe the input contract; the adapter must validate it."
-            }
-          ],
-          "idShort": "CancelOperation",
-          "inputVariables": [
-            {
-              "value": {
-                "description": [
-                  {
-                    "language": "en",
-                    "text": "Required."
+              ],
+              "modelType": "Operation",
+              "outputVariables": [
+                {
+                  "value": {
+                    "description": [
+                      {
+                        "language": "en",
+                        "text": "HTTP status returned by the upstream API, including documented error statuses."
+                      }
+                    ],
+                    "idShort": "HttpStatusCode",
+                    "modelType": "Property",
+                    "semanticId": {
+                      "keys": [
+                        {
+                          "type": "GlobalReference",
+                          "value": "urn:sopl:operations:0:1:api:HttpStatusCode"
+                        }
+                      ],
+                      "type": "ExternalReference"
+                    },
+                    "valueType": "xs:int"
                   }
-                ],
-                "idShort": "operation_id",
-                "modelType": "Property",
-                "qualifiers": [
-                  {
-                    "kind": "ConceptQualifier",
-                    "type": "InputRequired",
-                    "value": "true",
-                    "valueType": "xs:string"
-                  },
-                  {
-                    "kind": "ConceptQualifier",
-                    "type": "OpenApiSchema",
-                    "value": "{\"format\":\"uuid\",\"type\":\"string\"}",
-                    "valueType": "xs:string"
-                  }
-                ],
-                "semanticId": {
-                  "keys": [
-                    {
-                      "type": "GlobalReference",
-                      "value": "urn:sopl:operations:0:1:api:CancelOperation:operation_id"
-                    }
-                  ],
-                  "type": "ExternalReference"
                 },
-                "valueType": "xs:string"
-              }
-            },
-            {
-              "value": {
-                "description": [
-                  {
-                    "language": "en",
-                    "text": "Optional; omit to let the API use its default."
-                  }
-                ],
-                "idShort": "body",
-                "modelType": "SubmodelElementCollection",
-                "qualifiers": [
-                  {
-                    "kind": "ConceptQualifier",
-                    "type": "InputRequired",
-                    "value": "false",
-                    "valueType": "xs:string"
-                  },
-                  {
-                    "kind": "ConceptQualifier",
-                    "type": "OpenApiSchema",
-                    "value": "{\"example\":{\"meta_data\":{},\"termination_reason\":\"INTERNAL_ERROR\"},\"properties\":{\"meta_data\":{\"additionalProperties\":true,\"default\":{},\"example\":{},\"type\":\"object\"},\"termination_reason\":{\"default\":\"INTERNAL_ERROR\",\"enum\":[\"NONE\",\"USER_REQUEST\",\"TIMEOUT\",\"DEPENDENCY_FAILED\",\"INTERNAL_ERROR\",\"EXTERNAL_ERROR\"],\"type\":\"string\"}},\"type\":\"object\"}",
-                    "valueType": "xs:string"
-                  }
-                ],
-                "semanticId": {
-                  "keys": [
-                    {
-                      "type": "GlobalReference",
-                      "value": "urn:sopl:operations:0:1:api:CancelOperation:body"
-                    }
-                  ],
-                  "type": "ExternalReference"
-                },
-                "value": [
-                  {
+                {
+                  "value": {
                     "contentType": "application/json",
                     "description": [
                       {
                         "language": "en",
-                        "text": "Optional; omit to let the API use its default. Supply JSON as UTF-8 bytes in an application/json Blob (base64 in AAS JSON)."
+                        "text": "Complete upstream JSON response. HTTP errors are not success; inspect HttpStatusCode. Adapter failures use the AAS invocation result."
                       }
                     ],
-                    "idShort": "meta_data",
+                    "idShort": "Response",
                     "modelType": "Blob",
                     "qualifiers": [
                       {
                         "kind": "ConceptQualifier",
-                        "type": "InputRequired",
-                        "value": "false",
-                        "valueType": "xs:string"
-                      },
-                      {
-                        "kind": "ConceptQualifier",
-                        "type": "OpenApiSchema",
-                        "value": "{\"additionalProperties\":true,\"default\":{},\"example\":{},\"type\":\"object\"}",
+                        "type": "OpenApiResponses",
+                        "value": "{\"200\":{\"properties\":{\"is_current_operation\":{\"type\":\"boolean\"},\"operation\":{\"properties\":{\"created_at\":{\"format\":\"date-time\",\"type\":\"string\"},\"dependencies\":{\"items\":{\"properties\":{\"created_at\":{\"format\":\"date-time\",\"type\":\"string\"},\"dependency_type\":{\"enum\":[\"FINISH_TO_START\",\"START_TO_START\"],\"type\":\"string\"},\"depends_on_operation_id\":{\"format\":\"uuid\",\"type\":\"string\"},\"id\":{\"format\":\"uuid\",\"type\":\"string\"}},\"required\":[\"id\",\"depends_on_operation_id\",\"dependency_type\",\"created_at\"],\"type\":\"object\"},\"type\":\"array\"},\"due_date\":{\"format\":\"date-time\",\"type\":\"string\"},\"finish_time\":{\"oneOf\":[{\"format\":\"date-time\",\"type\":\"string\"},{\"type\":\"null\"}]},\"id\":{\"format\":\"uuid\",\"type\":\"string\"},\"job_id\":{\"oneOf\":[{\"type\":\"string\"},{\"type\":\"null\"}]},\"outcome\":{\"type\":\"string\"},\"payload\":{\"additionalProperties\":true,\"type\":\"object\"},\"planned_duration\":{\"description\":\"Planned operation duration in milliseconds.\",\"format\":\"int64\",\"type\":\"integer\"},\"priority\":{\"type\":\"integer\"},\"release_date\":{\"format\":\"date-time\",\"type\":\"string\"},\"resource_id\":{\"type\":\"string\"},\"retry_count\":{\"type\":\"integer\"},\"start_time\":{\"oneOf\":[{\"format\":\"date-time\",\"type\":\"string\"},{\"type\":\"null\"}]},\"state\":{\"type\":\"string\"},\"termination_reason\":{\"type\":\"string\"}},\"required\":[\"id\",\"payload\",\"resource_id\",\"priority\",\"dependencies\",\"state\",\"outcome\",\"termination_reason\",\"retry_count\",\"created_at\"],\"type\":\"object\"}},\"required\":[\"operation\",\"is_current_operation\"],\"type\":\"object\"},\"400\":{\"properties\":{\"code\":{\"type\":\"string\"},\"details\":{\"additionalProperties\":true,\"type\":\"object\"},\"error\":{\"type\":\"string\"},\"message\":{\"type\":\"string\"}},\"required\":[\"error\",\"message\",\"code\"],\"type\":\"object\"},\"404\":{\"properties\":{\"code\":{\"type\":\"string\"},\"details\":{\"additionalProperties\":true,\"type\":\"object\"},\"error\":{\"type\":\"string\"},\"message\":{\"type\":\"string\"}},\"required\":[\"error\",\"message\",\"code\"],\"type\":\"object\"},\"409\":{\"properties\":{\"code\":{\"type\":\"string\"},\"details\":{\"additionalProperties\":true,\"type\":\"object\"},\"error\":{\"type\":\"string\"},\"message\":{\"type\":\"string\"}},\"required\":[\"error\",\"message\",\"code\"],\"type\":\"object\"}}",
                         "valueType": "xs:string"
                       }
                     ],
@@ -1928,1370 +3242,98 @@
                       "keys": [
                         {
                           "type": "GlobalReference",
-                          "value": "urn:sopl:operations:0:1:api:CancelOperation:body:meta_data"
+                          "value": "urn:sopl:operations:0:1:api:UpdateOperation:Response"
                         }
                       ],
                       "type": "ExternalReference"
                     }
-                  },
-                  {
-                    "description": [
-                      {
-                        "language": "en",
-                        "text": "Optional; omit to let the API use its default."
-                      }
-                    ],
-                    "idShort": "termination_reason",
-                    "modelType": "Property",
-                    "qualifiers": [
-                      {
-                        "kind": "ConceptQualifier",
-                        "type": "InputRequired",
-                        "value": "false",
-                        "valueType": "xs:string"
-                      },
-                      {
-                        "kind": "ConceptQualifier",
-                        "type": "OpenApiSchema",
-                        "value": "{\"default\":\"INTERNAL_ERROR\",\"enum\":[\"NONE\",\"USER_REQUEST\",\"TIMEOUT\",\"DEPENDENCY_FAILED\",\"INTERNAL_ERROR\",\"EXTERNAL_ERROR\"],\"type\":\"string\"}",
-                        "valueType": "xs:string"
-                      }
-                    ],
-                    "semanticId": {
-                      "keys": [
-                        {
-                          "type": "GlobalReference",
-                          "value": "urn:sopl:operations:0:1:api:CancelOperation:body:termination_reason"
-                        }
-                      ],
-                      "type": "ExternalReference"
-                    },
-                    "valueType": "xs:string"
                   }
-                ]
-              }
-            }
-          ],
-          "modelType": "Operation",
-          "outputVariables": [
-            {
-              "value": {
-                "description": [
-                  {
-                    "language": "en",
-                    "text": "HTTP status returned by the upstream API, including documented error statuses."
-                  }
-                ],
-                "idShort": "HttpStatusCode",
-                "modelType": "Property",
-                "semanticId": {
-                  "keys": [
-                    {
-                      "type": "GlobalReference",
-                      "value": "urn:sopl:operations:0:1:api:HttpStatusCode"
-                    }
-                  ],
-                  "type": "ExternalReference"
-                },
-                "valueType": "xs:int"
-              }
-            },
-            {
-              "value": {
-                "contentType": "application/json",
-                "description": [
-                  {
-                    "language": "en",
-                    "text": "Complete upstream JSON response. HTTP errors are not success; inspect HttpStatusCode. Adapter failures use the AAS invocation result."
-                  }
-                ],
-                "idShort": "Response",
-                "modelType": "Blob",
-                "qualifiers": [
-                  {
-                    "kind": "ConceptQualifier",
-                    "type": "OpenApiResponses",
-                    "value": "{\"200\":{\"properties\":{\"is_current_operation\":{\"type\":\"boolean\"},\"operation\":{\"properties\":{\"created_at\":{\"format\":\"date-time\",\"type\":\"string\"},\"dependencies\":{\"items\":{\"properties\":{\"created_at\":{\"format\":\"date-time\",\"type\":\"string\"},\"dependency_type\":{\"enum\":[\"FINISH_TO_START\",\"START_TO_START\"],\"type\":\"string\"},\"depends_on_operation_id\":{\"format\":\"uuid\",\"type\":\"string\"},\"id\":{\"format\":\"uuid\",\"type\":\"string\"}},\"required\":[\"id\",\"depends_on_operation_id\",\"dependency_type\",\"created_at\"],\"type\":\"object\"},\"type\":\"array\"},\"due_date\":{\"format\":\"date-time\",\"type\":\"string\"},\"finish_time\":{\"oneOf\":[{\"format\":\"date-time\",\"type\":\"string\"},{\"type\":\"null\"}]},\"id\":{\"format\":\"uuid\",\"type\":\"string\"},\"job_id\":{\"oneOf\":[{\"type\":\"string\"},{\"type\":\"null\"}]},\"outcome\":{\"type\":\"string\"},\"payload\":{\"additionalProperties\":true,\"type\":\"object\"},\"planned_duration\":{\"description\":\"Planned operation duration in milliseconds.\",\"format\":\"int64\",\"type\":\"integer\"},\"priority\":{\"type\":\"integer\"},\"release_date\":{\"format\":\"date-time\",\"type\":\"string\"},\"resource_id\":{\"type\":\"string\"},\"retry_count\":{\"type\":\"integer\"},\"start_time\":{\"oneOf\":[{\"format\":\"date-time\",\"type\":\"string\"},{\"type\":\"null\"}]},\"state\":{\"type\":\"string\"},\"termination_reason\":{\"type\":\"string\"}},\"required\":[\"id\",\"payload\",\"resource_id\",\"priority\",\"dependencies\",\"state\",\"outcome\",\"termination_reason\",\"retry_count\",\"created_at\"],\"type\":\"object\"}},\"required\":[\"operation\",\"is_current_operation\"],\"type\":\"object\"},\"400\":{\"properties\":{\"code\":{\"type\":\"string\"},\"details\":{\"additionalProperties\":true,\"type\":\"object\"},\"error\":{\"type\":\"string\"},\"message\":{\"type\":\"string\"}},\"required\":[\"error\",\"message\",\"code\"],\"type\":\"object\"},\"404\":{\"properties\":{\"code\":{\"type\":\"string\"},\"details\":{\"additionalProperties\":true,\"type\":\"object\"},\"error\":{\"type\":\"string\"},\"message\":{\"type\":\"string\"}},\"required\":[\"error\",\"message\",\"code\"],\"type\":\"object\"},\"409\":{\"properties\":{\"code\":{\"type\":\"string\"},\"details\":{\"additionalProperties\":true,\"type\":\"object\"},\"error\":{\"type\":\"string\"},\"message\":{\"type\":\"string\"}},\"required\":[\"error\",\"message\",\"code\"],\"type\":\"object\"}}",
-                    "valueType": "xs:string"
-                  }
-                ],
-                "semanticId": {
-                  "keys": [
-                    {
-                      "type": "GlobalReference",
-                      "value": "urn:sopl:operations:0:1:api:CancelOperation:Response"
-                    }
-                  ],
-                  "type": "ExternalReference"
                 }
-              }
-            }
-          ],
-          "qualifiers": [
-            {
-              "kind": "ConceptQualifier",
-              "type": "HttpMethod",
-              "value": "POST",
-              "valueType": "xs:string"
-            },
-            {
-              "kind": "ConceptQualifier",
-              "type": "ApiPath",
-              "value": "/operations/{operation_id}/cancel",
-              "valueType": "xs:string"
-            }
-          ],
-          "semanticId": {
-            "keys": [
-              {
-                "type": "GlobalReference",
-                "value": "urn:sopl:operations:0:1:api:CancelOperation"
-              }
-            ],
-            "type": "ExternalReference"
-          }
-        },
-        {
-          "description": [
-            {
-              "language": "en",
-              "text": "Requests application approval to complete the current RUNNING or PAUSED operation with SUCCESS or FAILURE. Requires a configured approval callback.  Requires a configured invocationDelegation endpoint; source POST /operations/{operation_id}/complete. InputRequired and OpenApiSchema qualifiers describe the input contract; the adapter must validate it."
-            }
-          ],
-          "idShort": "CompleteOperation",
-          "inputVariables": [
-            {
-              "value": {
-                "description": [
-                  {
-                    "language": "en",
-                    "text": "Required."
-                  }
-                ],
-                "idShort": "operation_id",
-                "modelType": "Property",
-                "qualifiers": [
-                  {
-                    "kind": "ConceptQualifier",
-                    "type": "InputRequired",
-                    "value": "true",
-                    "valueType": "xs:string"
-                  },
-                  {
-                    "kind": "ConceptQualifier",
-                    "type": "OpenApiSchema",
-                    "value": "{\"format\":\"uuid\",\"type\":\"string\"}",
-                    "valueType": "xs:string"
-                  }
-                ],
-                "semanticId": {
-                  "keys": [
-                    {
-                      "type": "GlobalReference",
-                      "value": "urn:sopl:operations:0:1:api:CompleteOperation:operation_id"
-                    }
-                  ],
-                  "type": "ExternalReference"
+              ],
+              "qualifiers": [
+                {
+                  "kind": "ConceptQualifier",
+                  "type": "HttpMethod",
+                  "value": "POST",
+                  "valueType": "xs:string"
                 },
-                "valueType": "xs:string"
-              }
-            },
-            {
-              "value": {
-                "description": [
-                  {
-                    "language": "en",
-                    "text": "Required."
-                  }
-                ],
-                "idShort": "body",
-                "modelType": "SubmodelElementCollection",
-                "qualifiers": [
-                  {
-                    "kind": "ConceptQualifier",
-                    "type": "InputRequired",
-                    "value": "true",
-                    "valueType": "xs:string"
-                  },
-                  {
-                    "kind": "ConceptQualifier",
-                    "type": "OpenApiSchema",
-                    "value": "{\"example\":{\"meta_data\":{},\"outcome\":\"SUCCESS\"},\"properties\":{\"meta_data\":{\"additionalProperties\":true,\"default\":{},\"type\":\"object\"},\"outcome\":{\"enum\":[\"SUCCESS\",\"FAILURE\"],\"type\":\"string\"},\"termination_reason\":{\"description\":\"Defaults to NONE for SUCCESS (the only allowed reason), or INTERNAL_ERROR for FAILURE.\",\"enum\":[\"NONE\",\"USER_REQUEST\",\"TIMEOUT\",\"DEPENDENCY_FAILED\",\"INTERNAL_ERROR\",\"EXTERNAL_ERROR\"],\"type\":\"string\",\"x-nullable\":true}},\"required\":[\"outcome\"],\"type\":\"object\"}",
-                    "valueType": "xs:string"
-                  }
-                ],
-                "semanticId": {
-                  "keys": [
-                    {
-                      "type": "GlobalReference",
-                      "value": "urn:sopl:operations:0:1:api:CompleteOperation:body"
-                    }
-                  ],
-                  "type": "ExternalReference"
-                },
-                "value": [
-                  {
-                    "contentType": "application/json",
-                    "description": [
-                      {
-                        "language": "en",
-                        "text": "Optional; omit to let the API use its default. Supply JSON as UTF-8 bytes in an application/json Blob (base64 in AAS JSON)."
-                      }
-                    ],
-                    "idShort": "meta_data",
-                    "modelType": "Blob",
-                    "qualifiers": [
-                      {
-                        "kind": "ConceptQualifier",
-                        "type": "InputRequired",
-                        "value": "false",
-                        "valueType": "xs:string"
-                      },
-                      {
-                        "kind": "ConceptQualifier",
-                        "type": "OpenApiSchema",
-                        "value": "{\"additionalProperties\":true,\"default\":{},\"type\":\"object\"}",
-                        "valueType": "xs:string"
-                      }
-                    ],
-                    "semanticId": {
-                      "keys": [
-                        {
-                          "type": "GlobalReference",
-                          "value": "urn:sopl:operations:0:1:api:CompleteOperation:body:meta_data"
-                        }
-                      ],
-                      "type": "ExternalReference"
-                    }
-                  },
-                  {
-                    "description": [
-                      {
-                        "language": "en",
-                        "text": "Required."
-                      }
-                    ],
-                    "idShort": "outcome",
-                    "modelType": "Property",
-                    "qualifiers": [
-                      {
-                        "kind": "ConceptQualifier",
-                        "type": "InputRequired",
-                        "value": "true",
-                        "valueType": "xs:string"
-                      },
-                      {
-                        "kind": "ConceptQualifier",
-                        "type": "OpenApiSchema",
-                        "value": "{\"enum\":[\"SUCCESS\",\"FAILURE\"],\"type\":\"string\"}",
-                        "valueType": "xs:string"
-                      }
-                    ],
-                    "semanticId": {
-                      "keys": [
-                        {
-                          "type": "GlobalReference",
-                          "value": "urn:sopl:operations:0:1:api:CompleteOperation:body:outcome"
-                        }
-                      ],
-                      "type": "ExternalReference"
-                    },
-                    "valueType": "xs:string"
-                  },
-                  {
-                    "description": [
-                      {
-                        "language": "en",
-                        "text": "Defaults to NONE for SUCCESS (the only allowed reason), or INTERNAL_ERROR for FAILURE. Optional; omit to let the API use its default. Explicit null is distinct from omission."
-                      }
-                    ],
-                    "idShort": "termination_reason",
-                    "modelType": "Property",
-                    "qualifiers": [
-                      {
-                        "kind": "ConceptQualifier",
-                        "type": "InputRequired",
-                        "value": "false",
-                        "valueType": "xs:string"
-                      },
-                      {
-                        "kind": "ConceptQualifier",
-                        "type": "OpenApiSchema",
-                        "value": "{\"description\":\"Defaults to NONE for SUCCESS (the only allowed reason), or INTERNAL_ERROR for FAILURE.\",\"enum\":[\"NONE\",\"USER_REQUEST\",\"TIMEOUT\",\"DEPENDENCY_FAILED\",\"INTERNAL_ERROR\",\"EXTERNAL_ERROR\"],\"type\":\"string\",\"x-nullable\":true}",
-                        "valueType": "xs:string"
-                      }
-                    ],
-                    "semanticId": {
-                      "keys": [
-                        {
-                          "type": "GlobalReference",
-                          "value": "urn:sopl:operations:0:1:api:CompleteOperation:body:termination_reason"
-                        }
-                      ],
-                      "type": "ExternalReference"
-                    },
-                    "valueType": "xs:string"
-                  }
-                ]
-              }
-            }
-          ],
-          "modelType": "Operation",
-          "outputVariables": [
-            {
-              "value": {
-                "description": [
-                  {
-                    "language": "en",
-                    "text": "HTTP status returned by the upstream API, including documented error statuses."
-                  }
-                ],
-                "idShort": "HttpStatusCode",
-                "modelType": "Property",
-                "semanticId": {
-                  "keys": [
-                    {
-                      "type": "GlobalReference",
-                      "value": "urn:sopl:operations:0:1:api:HttpStatusCode"
-                    }
-                  ],
-                  "type": "ExternalReference"
-                },
-                "valueType": "xs:int"
-              }
-            },
-            {
-              "value": {
-                "contentType": "application/json",
-                "description": [
-                  {
-                    "language": "en",
-                    "text": "Complete upstream JSON response. HTTP errors are not success; inspect HttpStatusCode. Adapter failures use the AAS invocation result."
-                  }
-                ],
-                "idShort": "Response",
-                "modelType": "Blob",
-                "qualifiers": [
-                  {
-                    "kind": "ConceptQualifier",
-                    "type": "OpenApiResponses",
-                    "value": "{\"200\":{\"properties\":{\"is_current_operation\":{\"type\":\"boolean\"},\"operation\":{\"properties\":{\"created_at\":{\"format\":\"date-time\",\"type\":\"string\"},\"dependencies\":{\"items\":{\"properties\":{\"created_at\":{\"format\":\"date-time\",\"type\":\"string\"},\"dependency_type\":{\"enum\":[\"FINISH_TO_START\",\"START_TO_START\"],\"type\":\"string\"},\"depends_on_operation_id\":{\"format\":\"uuid\",\"type\":\"string\"},\"id\":{\"format\":\"uuid\",\"type\":\"string\"}},\"required\":[\"id\",\"depends_on_operation_id\",\"dependency_type\",\"created_at\"],\"type\":\"object\"},\"type\":\"array\"},\"due_date\":{\"format\":\"date-time\",\"type\":\"string\"},\"finish_time\":{\"oneOf\":[{\"format\":\"date-time\",\"type\":\"string\"},{\"type\":\"null\"}]},\"id\":{\"format\":\"uuid\",\"type\":\"string\"},\"job_id\":{\"oneOf\":[{\"type\":\"string\"},{\"type\":\"null\"}]},\"outcome\":{\"type\":\"string\"},\"payload\":{\"additionalProperties\":true,\"type\":\"object\"},\"planned_duration\":{\"description\":\"Planned operation duration in milliseconds.\",\"format\":\"int64\",\"type\":\"integer\"},\"priority\":{\"type\":\"integer\"},\"release_date\":{\"format\":\"date-time\",\"type\":\"string\"},\"resource_id\":{\"type\":\"string\"},\"retry_count\":{\"type\":\"integer\"},\"start_time\":{\"oneOf\":[{\"format\":\"date-time\",\"type\":\"string\"},{\"type\":\"null\"}]},\"state\":{\"type\":\"string\"},\"termination_reason\":{\"type\":\"string\"}},\"required\":[\"id\",\"payload\",\"resource_id\",\"priority\",\"dependencies\",\"state\",\"outcome\",\"termination_reason\",\"retry_count\",\"created_at\"],\"type\":\"object\"}},\"required\":[\"operation\",\"is_current_operation\"],\"type\":\"object\"},\"400\":{\"properties\":{\"code\":{\"type\":\"string\"},\"details\":{\"additionalProperties\":true,\"type\":\"object\"},\"error\":{\"type\":\"string\"},\"message\":{\"type\":\"string\"}},\"required\":[\"error\",\"message\",\"code\"],\"type\":\"object\"},\"404\":{\"properties\":{\"code\":{\"type\":\"string\"},\"details\":{\"additionalProperties\":true,\"type\":\"object\"},\"error\":{\"type\":\"string\"},\"message\":{\"type\":\"string\"}},\"required\":[\"error\",\"message\",\"code\"],\"type\":\"object\"},\"409\":{\"properties\":{\"code\":{\"type\":\"string\"},\"details\":{\"additionalProperties\":true,\"type\":\"object\"},\"error\":{\"type\":\"string\"},\"message\":{\"type\":\"string\"}},\"required\":[\"error\",\"message\",\"code\"],\"type\":\"object\"}}",
-                    "valueType": "xs:string"
-                  }
-                ],
-                "semanticId": {
-                  "keys": [
-                    {
-                      "type": "GlobalReference",
-                      "value": "urn:sopl:operations:0:1:api:CompleteOperation:Response"
-                    }
-                  ],
-                  "type": "ExternalReference"
+                {
+                  "kind": "ConceptQualifier",
+                  "type": "ApiPath",
+                  "value": "/operations/{operation_id}/update",
+                  "valueType": "xs:string"
                 }
+              ],
+              "semanticId": {
+                "keys": [
+                  {
+                    "type": "GlobalReference",
+                    "value": "urn:sopl:operations:0:1:api:UpdateOperation"
+                  }
+                ],
+                "type": "ExternalReference"
               }
             }
-          ],
-          "qualifiers": [
-            {
-              "kind": "ConceptQualifier",
-              "type": "HttpMethod",
-              "value": "POST",
-              "valueType": "xs:string"
-            },
-            {
-              "kind": "ConceptQualifier",
-              "type": "ApiPath",
-              "value": "/operations/{operation_id}/complete",
-              "valueType": "xs:string"
-            }
-          ],
-          "semanticId": {
-            "keys": [
-              {
-                "type": "GlobalReference",
-                "value": "urn:sopl:operations:0:1:api:CompleteOperation"
-              }
-            ],
-            "type": "ExternalReference"
-          }
+          ]
         },
         {
           "description": [
             {
               "language": "en",
-              "text": "Requests pausing an operation. The operation must be currently running to be paused.  Requires a configured invocationDelegation endpoint; source POST /operations/{operation_id}/pause. InputRequired and OpenApiSchema qualifiers describe the input contract; the adapter must validate it."
+              "text": "References to the separate operation and dispatch-event history submodels."
             }
           ],
-          "idShort": "PauseOperation",
-          "inputVariables": [
-            {
-              "value": {
-                "description": [
-                  {
-                    "language": "en",
-                    "text": "Required."
-                  }
-                ],
-                "idShort": "operation_id",
-                "modelType": "Property",
-                "qualifiers": [
-                  {
-                    "kind": "ConceptQualifier",
-                    "type": "InputRequired",
-                    "value": "true",
-                    "valueType": "xs:string"
-                  },
-                  {
-                    "kind": "ConceptQualifier",
-                    "type": "OpenApiSchema",
-                    "value": "{\"format\":\"uuid\",\"type\":\"string\"}",
-                    "valueType": "xs:string"
-                  }
-                ],
-                "semanticId": {
-                  "keys": [
-                    {
-                      "type": "GlobalReference",
-                      "value": "urn:sopl:operations:0:1:api:PauseOperation:operation_id"
-                    }
-                  ],
-                  "type": "ExternalReference"
-                },
-                "valueType": "xs:string"
+          "idShort": "HistoryReferences",
+          "modelType": "SubmodelElementCollection",
+          "semanticId": {
+            "keys": [
+              {
+                "type": "GlobalReference",
+                "value": "urn:sopl:operations:0:1:HistoryReferences"
               }
-            },
+            ],
+            "type": "ExternalReference"
+          },
+          "value": [
             {
-              "value": {
-                "description": [
-                  {
-                    "language": "en",
-                    "text": "Optional; omit to let the API use its default."
-                  }
-                ],
-                "idShort": "body",
-                "modelType": "SubmodelElementCollection",
-                "qualifiers": [
-                  {
-                    "kind": "ConceptQualifier",
-                    "type": "InputRequired",
-                    "value": "false",
-                    "valueType": "xs:string"
-                  },
-                  {
-                    "kind": "ConceptQualifier",
-                    "type": "OpenApiSchema",
-                    "value": "{\"example\":{\"meta_data\":{}},\"properties\":{\"meta_data\":{\"additionalProperties\":true,\"default\":{},\"example\":{},\"type\":\"object\"}},\"type\":\"object\"}",
-                    "valueType": "xs:string"
-                  }
-                ],
-                "semanticId": {
-                  "keys": [
-                    {
-                      "type": "GlobalReference",
-                      "value": "urn:sopl:operations:0:1:api:PauseOperation:body"
-                    }
-                  ],
-                  "type": "ExternalReference"
-                },
-                "value": [
-                  {
-                    "contentType": "application/json",
-                    "description": [
-                      {
-                        "language": "en",
-                        "text": "Optional; omit to let the API use its default. Supply JSON as UTF-8 bytes in an application/json Blob (base64 in AAS JSON)."
-                      }
-                    ],
-                    "idShort": "meta_data",
-                    "modelType": "Blob",
-                    "qualifiers": [
-                      {
-                        "kind": "ConceptQualifier",
-                        "type": "InputRequired",
-                        "value": "false",
-                        "valueType": "xs:string"
-                      },
-                      {
-                        "kind": "ConceptQualifier",
-                        "type": "OpenApiSchema",
-                        "value": "{\"additionalProperties\":true,\"default\":{},\"example\":{},\"type\":\"object\"}",
-                        "valueType": "xs:string"
-                      }
-                    ],
-                    "semanticId": {
-                      "keys": [
-                        {
-                          "type": "GlobalReference",
-                          "value": "urn:sopl:operations:0:1:api:PauseOperation:body:meta_data"
-                        }
-                      ],
-                      "type": "ExternalReference"
-                    }
-                  }
-                ]
-              }
-            }
-          ],
-          "modelType": "Operation",
-          "outputVariables": [
-            {
-              "value": {
-                "description": [
-                  {
-                    "language": "en",
-                    "text": "HTTP status returned by the upstream API, including documented error statuses."
-                  }
-                ],
-                "idShort": "HttpStatusCode",
-                "modelType": "Property",
-                "semanticId": {
-                  "keys": [
-                    {
-                      "type": "GlobalReference",
-                      "value": "urn:sopl:operations:0:1:api:HttpStatusCode"
-                    }
-                  ],
-                  "type": "ExternalReference"
-                },
-                "valueType": "xs:int"
-              }
-            },
-            {
-              "value": {
-                "contentType": "application/json",
-                "description": [
-                  {
-                    "language": "en",
-                    "text": "Complete upstream JSON response. HTTP errors are not success; inspect HttpStatusCode. Adapter failures use the AAS invocation result."
-                  }
-                ],
-                "idShort": "Response",
-                "modelType": "Blob",
-                "qualifiers": [
-                  {
-                    "kind": "ConceptQualifier",
-                    "type": "OpenApiResponses",
-                    "value": "{\"200\":{\"properties\":{\"is_current_operation\":{\"type\":\"boolean\"},\"operation\":{\"properties\":{\"created_at\":{\"format\":\"date-time\",\"type\":\"string\"},\"dependencies\":{\"items\":{\"properties\":{\"created_at\":{\"format\":\"date-time\",\"type\":\"string\"},\"dependency_type\":{\"enum\":[\"FINISH_TO_START\",\"START_TO_START\"],\"type\":\"string\"},\"depends_on_operation_id\":{\"format\":\"uuid\",\"type\":\"string\"},\"id\":{\"format\":\"uuid\",\"type\":\"string\"}},\"required\":[\"id\",\"depends_on_operation_id\",\"dependency_type\",\"created_at\"],\"type\":\"object\"},\"type\":\"array\"},\"due_date\":{\"format\":\"date-time\",\"type\":\"string\"},\"finish_time\":{\"oneOf\":[{\"format\":\"date-time\",\"type\":\"string\"},{\"type\":\"null\"}]},\"id\":{\"format\":\"uuid\",\"type\":\"string\"},\"job_id\":{\"oneOf\":[{\"type\":\"string\"},{\"type\":\"null\"}]},\"outcome\":{\"type\":\"string\"},\"payload\":{\"additionalProperties\":true,\"type\":\"object\"},\"planned_duration\":{\"description\":\"Planned operation duration in milliseconds.\",\"format\":\"int64\",\"type\":\"integer\"},\"priority\":{\"type\":\"integer\"},\"release_date\":{\"format\":\"date-time\",\"type\":\"string\"},\"resource_id\":{\"type\":\"string\"},\"retry_count\":{\"type\":\"integer\"},\"start_time\":{\"oneOf\":[{\"format\":\"date-time\",\"type\":\"string\"},{\"type\":\"null\"}]},\"state\":{\"type\":\"string\"},\"termination_reason\":{\"type\":\"string\"}},\"required\":[\"id\",\"payload\",\"resource_id\",\"priority\",\"dependencies\",\"state\",\"outcome\",\"termination_reason\",\"retry_count\",\"created_at\"],\"type\":\"object\"}},\"required\":[\"operation\",\"is_current_operation\"],\"type\":\"object\"},\"400\":{\"properties\":{\"code\":{\"type\":\"string\"},\"details\":{\"additionalProperties\":true,\"type\":\"object\"},\"error\":{\"type\":\"string\"},\"message\":{\"type\":\"string\"}},\"required\":[\"error\",\"message\",\"code\"],\"type\":\"object\"},\"404\":{\"properties\":{\"code\":{\"type\":\"string\"},\"details\":{\"additionalProperties\":true,\"type\":\"object\"},\"error\":{\"type\":\"string\"},\"message\":{\"type\":\"string\"}},\"required\":[\"error\",\"message\",\"code\"],\"type\":\"object\"},\"409\":{\"properties\":{\"code\":{\"type\":\"string\"},\"details\":{\"additionalProperties\":true,\"type\":\"object\"},\"error\":{\"type\":\"string\"},\"message\":{\"type\":\"string\"}},\"required\":[\"error\",\"message\",\"code\"],\"type\":\"object\"}}",
-                    "valueType": "xs:string"
-                  }
-                ],
-                "semanticId": {
-                  "keys": [
-                    {
-                      "type": "GlobalReference",
-                      "value": "urn:sopl:operations:0:1:api:PauseOperation:Response"
-                    }
-                  ],
-                  "type": "ExternalReference"
+              "description": [
+                {
+                  "language": "en",
+                  "text": "Reference to the separate OperationHistory Time Series submodel."
                 }
-              }
-            }
-          ],
-          "qualifiers": [
-            {
-              "kind": "ConceptQualifier",
-              "type": "HttpMethod",
-              "value": "POST",
-              "valueType": "xs:string"
-            },
-            {
-              "kind": "ConceptQualifier",
-              "type": "ApiPath",
-              "value": "/operations/{operation_id}/pause",
-              "valueType": "xs:string"
-            }
-          ],
-          "semanticId": {
-            "keys": [
-              {
-                "type": "GlobalReference",
-                "value": "urn:sopl:operations:0:1:api:PauseOperation"
-              }
-            ],
-            "type": "ExternalReference"
-          }
-        },
-        {
-          "description": [
-            {
-              "language": "en",
-              "text": "Requests resuming of an paused operation.  Requires a configured invocationDelegation endpoint; source POST /operations/{operation_id}/resume. InputRequired and OpenApiSchema qualifiers describe the input contract; the adapter must validate it."
-            }
-          ],
-          "idShort": "ResumeOperation",
-          "inputVariables": [
-            {
-              "value": {
-                "description": [
+              ],
+              "idShort": "OperationHistory",
+              "modelType": "ReferenceElement",
+              "semanticId": {
+                "keys": [
                   {
-                    "language": "en",
-                    "text": "Required."
+                    "type": "GlobalReference",
+                    "value": "urn:sopl:operations:0:1:OperationHistory"
                   }
                 ],
-                "idShort": "operation_id",
-                "modelType": "Property",
-                "qualifiers": [
-                  {
-                    "kind": "ConceptQualifier",
-                    "type": "InputRequired",
-                    "value": "true",
-                    "valueType": "xs:string"
-                  },
-                  {
-                    "kind": "ConceptQualifier",
-                    "type": "OpenApiSchema",
-                    "value": "{\"format\":\"uuid\",\"type\":\"string\"}",
-                    "valueType": "xs:string"
-                  }
-                ],
-                "semanticId": {
-                  "keys": [
-                    {
-                      "type": "GlobalReference",
-                      "value": "urn:sopl:operations:0:1:api:ResumeOperation:operation_id"
-                    }
-                  ],
-                  "type": "ExternalReference"
-                },
-                "valueType": "xs:string"
+                "type": "ExternalReference"
               }
             },
             {
-              "value": {
-                "description": [
-                  {
-                    "language": "en",
-                    "text": "Optional; omit to let the API use its default."
-                  }
-                ],
-                "idShort": "body",
-                "modelType": "SubmodelElementCollection",
-                "qualifiers": [
-                  {
-                    "kind": "ConceptQualifier",
-                    "type": "InputRequired",
-                    "value": "false",
-                    "valueType": "xs:string"
-                  },
-                  {
-                    "kind": "ConceptQualifier",
-                    "type": "OpenApiSchema",
-                    "value": "{\"example\":{\"meta_data\":{}},\"properties\":{\"meta_data\":{\"additionalProperties\":true,\"default\":{},\"example\":{},\"type\":\"object\"}},\"type\":\"object\"}",
-                    "valueType": "xs:string"
-                  }
-                ],
-                "semanticId": {
-                  "keys": [
-                    {
-                      "type": "GlobalReference",
-                      "value": "urn:sopl:operations:0:1:api:ResumeOperation:body"
-                    }
-                  ],
-                  "type": "ExternalReference"
-                },
-                "value": [
-                  {
-                    "contentType": "application/json",
-                    "description": [
-                      {
-                        "language": "en",
-                        "text": "Optional; omit to let the API use its default. Supply JSON as UTF-8 bytes in an application/json Blob (base64 in AAS JSON)."
-                      }
-                    ],
-                    "idShort": "meta_data",
-                    "modelType": "Blob",
-                    "qualifiers": [
-                      {
-                        "kind": "ConceptQualifier",
-                        "type": "InputRequired",
-                        "value": "false",
-                        "valueType": "xs:string"
-                      },
-                      {
-                        "kind": "ConceptQualifier",
-                        "type": "OpenApiSchema",
-                        "value": "{\"additionalProperties\":true,\"default\":{},\"example\":{},\"type\":\"object\"}",
-                        "valueType": "xs:string"
-                      }
-                    ],
-                    "semanticId": {
-                      "keys": [
-                        {
-                          "type": "GlobalReference",
-                          "value": "urn:sopl:operations:0:1:api:ResumeOperation:body:meta_data"
-                        }
-                      ],
-                      "type": "ExternalReference"
-                    }
-                  }
-                ]
-              }
-            }
-          ],
-          "modelType": "Operation",
-          "outputVariables": [
-            {
-              "value": {
-                "description": [
-                  {
-                    "language": "en",
-                    "text": "HTTP status returned by the upstream API, including documented error statuses."
-                  }
-                ],
-                "idShort": "HttpStatusCode",
-                "modelType": "Property",
-                "semanticId": {
-                  "keys": [
-                    {
-                      "type": "GlobalReference",
-                      "value": "urn:sopl:operations:0:1:api:HttpStatusCode"
-                    }
-                  ],
-                  "type": "ExternalReference"
-                },
-                "valueType": "xs:int"
-              }
-            },
-            {
-              "value": {
-                "contentType": "application/json",
-                "description": [
-                  {
-                    "language": "en",
-                    "text": "Complete upstream JSON response. HTTP errors are not success; inspect HttpStatusCode. Adapter failures use the AAS invocation result."
-                  }
-                ],
-                "idShort": "Response",
-                "modelType": "Blob",
-                "qualifiers": [
-                  {
-                    "kind": "ConceptQualifier",
-                    "type": "OpenApiResponses",
-                    "value": "{\"200\":{\"properties\":{\"is_current_operation\":{\"type\":\"boolean\"},\"operation\":{\"properties\":{\"created_at\":{\"format\":\"date-time\",\"type\":\"string\"},\"dependencies\":{\"items\":{\"properties\":{\"created_at\":{\"format\":\"date-time\",\"type\":\"string\"},\"dependency_type\":{\"enum\":[\"FINISH_TO_START\",\"START_TO_START\"],\"type\":\"string\"},\"depends_on_operation_id\":{\"format\":\"uuid\",\"type\":\"string\"},\"id\":{\"format\":\"uuid\",\"type\":\"string\"}},\"required\":[\"id\",\"depends_on_operation_id\",\"dependency_type\",\"created_at\"],\"type\":\"object\"},\"type\":\"array\"},\"due_date\":{\"format\":\"date-time\",\"type\":\"string\"},\"finish_time\":{\"oneOf\":[{\"format\":\"date-time\",\"type\":\"string\"},{\"type\":\"null\"}]},\"id\":{\"format\":\"uuid\",\"type\":\"string\"},\"job_id\":{\"oneOf\":[{\"type\":\"string\"},{\"type\":\"null\"}]},\"outcome\":{\"type\":\"string\"},\"payload\":{\"additionalProperties\":true,\"type\":\"object\"},\"planned_duration\":{\"description\":\"Planned operation duration in milliseconds.\",\"format\":\"int64\",\"type\":\"integer\"},\"priority\":{\"type\":\"integer\"},\"release_date\":{\"format\":\"date-time\",\"type\":\"string\"},\"resource_id\":{\"type\":\"string\"},\"retry_count\":{\"type\":\"integer\"},\"start_time\":{\"oneOf\":[{\"format\":\"date-time\",\"type\":\"string\"},{\"type\":\"null\"}]},\"state\":{\"type\":\"string\"},\"termination_reason\":{\"type\":\"string\"}},\"required\":[\"id\",\"payload\",\"resource_id\",\"priority\",\"dependencies\",\"state\",\"outcome\",\"termination_reason\",\"retry_count\",\"created_at\"],\"type\":\"object\"}},\"required\":[\"operation\",\"is_current_operation\"],\"type\":\"object\"},\"400\":{\"properties\":{\"code\":{\"type\":\"string\"},\"details\":{\"additionalProperties\":true,\"type\":\"object\"},\"error\":{\"type\":\"string\"},\"message\":{\"type\":\"string\"}},\"required\":[\"error\",\"message\",\"code\"],\"type\":\"object\"},\"404\":{\"properties\":{\"code\":{\"type\":\"string\"},\"details\":{\"additionalProperties\":true,\"type\":\"object\"},\"error\":{\"type\":\"string\"},\"message\":{\"type\":\"string\"}},\"required\":[\"error\",\"message\",\"code\"],\"type\":\"object\"},\"409\":{\"properties\":{\"code\":{\"type\":\"string\"},\"details\":{\"additionalProperties\":true,\"type\":\"object\"},\"error\":{\"type\":\"string\"},\"message\":{\"type\":\"string\"}},\"required\":[\"error\",\"message\",\"code\"],\"type\":\"object\"}}",
-                    "valueType": "xs:string"
-                  }
-                ],
-                "semanticId": {
-                  "keys": [
-                    {
-                      "type": "GlobalReference",
-                      "value": "urn:sopl:operations:0:1:api:ResumeOperation:Response"
-                    }
-                  ],
-                  "type": "ExternalReference"
+              "description": [
+                {
+                  "language": "en",
+                  "text": "Reference to the separate DispatchEventHistory Time Series submodel."
                 }
-              }
-            }
-          ],
-          "qualifiers": [
-            {
-              "kind": "ConceptQualifier",
-              "type": "HttpMethod",
-              "value": "POST",
-              "valueType": "xs:string"
-            },
-            {
-              "kind": "ConceptQualifier",
-              "type": "ApiPath",
-              "value": "/operations/{operation_id}/resume",
-              "valueType": "xs:string"
-            }
-          ],
-          "semanticId": {
-            "keys": [
-              {
-                "type": "GlobalReference",
-                "value": "urn:sopl:operations:0:1:api:ResumeOperation"
-              }
-            ],
-            "type": "ExternalReference"
-          }
-        },
-        {
-          "description": [
-            {
-              "language": "en",
-              "text": "Updates payload or scheduling fields on a QUEUED or PAUSED operation. Lifecycle fields and completed operations cannot be updated.  Requires a configured invocationDelegation endpoint; source POST /operations/{operation_id}/update. InputRequired and OpenApiSchema qualifiers describe the input contract; the adapter must validate it."
-            }
-          ],
-          "idShort": "UpdateOperation",
-          "inputVariables": [
-            {
-              "value": {
-                "description": [
+              ],
+              "idShort": "DispatchEventHistory",
+              "modelType": "ReferenceElement",
+              "semanticId": {
+                "keys": [
                   {
-                    "language": "en",
-                    "text": "Required."
+                    "type": "GlobalReference",
+                    "value": "urn:sopl:operations:0:1:DispatchEventHistory"
                   }
                 ],
-                "idShort": "operation_id",
-                "modelType": "Property",
-                "qualifiers": [
-                  {
-                    "kind": "ConceptQualifier",
-                    "type": "InputRequired",
-                    "value": "true",
-                    "valueType": "xs:string"
-                  },
-                  {
-                    "kind": "ConceptQualifier",
-                    "type": "OpenApiSchema",
-                    "value": "{\"format\":\"uuid\",\"type\":\"string\"}",
-                    "valueType": "xs:string"
-                  }
-                ],
-                "semanticId": {
-                  "keys": [
-                    {
-                      "type": "GlobalReference",
-                      "value": "urn:sopl:operations:0:1:api:UpdateOperation:operation_id"
-                    }
-                  ],
-                  "type": "ExternalReference"
-                },
-                "valueType": "xs:string"
-              }
-            },
-            {
-              "value": {
-                "description": [
-                  {
-                    "language": "en",
-                    "text": "Partial payload or scheduling updates. Only QUEUED and PAUSED operations may be changed; lifecycle fields are read-only. Required."
-                  }
-                ],
-                "idShort": "body",
-                "modelType": "SubmodelElementCollection",
-                "qualifiers": [
-                  {
-                    "kind": "ConceptQualifier",
-                    "type": "InputRequired",
-                    "value": "true",
-                    "valueType": "xs:string"
-                  },
-                  {
-                    "kind": "ConceptQualifier",
-                    "type": "OpenApiSchema",
-                    "value": "{\"additionalProperties\":false,\"description\":\"Partial payload or scheduling updates. Only QUEUED and PAUSED operations may be changed; lifecycle fields are read-only.\",\"example\":{\"payload\":{\"task\":\"updated\"},\"priority\":2},\"properties\":{\"dependencies\":{\"items\":{\"properties\":{\"created_at\":{\"format\":\"date-time\",\"type\":\"string\"},\"dependency_type\":{\"enum\":[\"FINISH_TO_START\",\"START_TO_START\"],\"type\":\"string\"},\"depends_on_operation_id\":{\"format\":\"uuid\",\"type\":\"string\"},\"id\":{\"format\":\"uuid\",\"type\":\"string\"}},\"required\":[\"id\",\"depends_on_operation_id\",\"dependency_type\",\"created_at\"],\"type\":\"object\"},\"type\":\"array\"},\"due_date\":{\"format\":\"date-time\",\"type\":\"string\",\"x-nullable\":true},\"payload\":{\"additionalProperties\":true,\"type\":\"object\"},\"planned_duration\":{\"description\":\"Planned operation duration in milliseconds.\",\"format\":\"int64\",\"type\":\"integer\",\"x-nullable\":true},\"priority\":{\"type\":\"integer\"},\"release_date\":{\"format\":\"date-time\",\"type\":\"string\",\"x-nullable\":true}},\"type\":\"object\"}",
-                    "valueType": "xs:string"
-                  }
-                ],
-                "semanticId": {
-                  "keys": [
-                    {
-                      "type": "GlobalReference",
-                      "value": "urn:sopl:operations:0:1:api:UpdateOperation:body"
-                    }
-                  ],
-                  "type": "ExternalReference"
-                },
-                "value": [
-                  {
-                    "description": [
-                      {
-                        "language": "en",
-                        "text": "Optional; omit to let the API use its default. Signature contains one schema prototype; replace it with the actual supplied items."
-                      }
-                    ],
-                    "idShort": "dependencies",
-                    "modelType": "SubmodelElementList",
-                    "orderRelevant": true,
-                    "qualifiers": [
-                      {
-                        "kind": "ConceptQualifier",
-                        "type": "InputRequired",
-                        "value": "false",
-                        "valueType": "xs:string"
-                      },
-                      {
-                        "kind": "ConceptQualifier",
-                        "type": "OpenApiSchema",
-                        "value": "{\"items\":{\"properties\":{\"created_at\":{\"format\":\"date-time\",\"type\":\"string\"},\"dependency_type\":{\"enum\":[\"FINISH_TO_START\",\"START_TO_START\"],\"type\":\"string\"},\"depends_on_operation_id\":{\"format\":\"uuid\",\"type\":\"string\"},\"id\":{\"format\":\"uuid\",\"type\":\"string\"}},\"required\":[\"id\",\"depends_on_operation_id\",\"dependency_type\",\"created_at\"],\"type\":\"object\"},\"type\":\"array\"}",
-                        "valueType": "xs:string"
-                      }
-                    ],
-                    "semanticId": {
-                      "keys": [
-                        {
-                          "type": "GlobalReference",
-                          "value": "urn:sopl:operations:0:1:api:UpdateOperation:body:dependencies"
-                        }
-                      ],
-                      "type": "ExternalReference"
-                    },
-                    "semanticIdListElement": {
-                      "keys": [
-                        {
-                          "type": "GlobalReference",
-                          "value": "urn:sopl:operations:0:1:api:UpdateOperation:body:dependencies:Item"
-                        }
-                      ],
-                      "type": "ExternalReference"
-                    },
-                    "typeValueListElement": "SubmodelElementCollection",
-                    "value": [
-                      {
-                        "description": [
-                          {
-                            "language": "en",
-                            "text": "Required."
-                          }
-                        ],
-                        "modelType": "SubmodelElementCollection",
-                        "qualifiers": [
-                          {
-                            "kind": "ConceptQualifier",
-                            "type": "InputRequired",
-                            "value": "true",
-                            "valueType": "xs:string"
-                          },
-                          {
-                            "kind": "ConceptQualifier",
-                            "type": "OpenApiSchema",
-                            "value": "{\"properties\":{\"created_at\":{\"format\":\"date-time\",\"type\":\"string\"},\"dependency_type\":{\"enum\":[\"FINISH_TO_START\",\"START_TO_START\"],\"type\":\"string\"},\"depends_on_operation_id\":{\"format\":\"uuid\",\"type\":\"string\"},\"id\":{\"format\":\"uuid\",\"type\":\"string\"}},\"required\":[\"id\",\"depends_on_operation_id\",\"dependency_type\",\"created_at\"],\"type\":\"object\"}",
-                            "valueType": "xs:string"
-                          }
-                        ],
-                        "semanticId": {
-                          "keys": [
-                            {
-                              "type": "GlobalReference",
-                              "value": "urn:sopl:operations:0:1:api:UpdateOperation:body:dependencies:Item"
-                            }
-                          ],
-                          "type": "ExternalReference"
-                        },
-                        "value": [
-                          {
-                            "description": [
-                              {
-                                "language": "en",
-                                "text": "Required."
-                              }
-                            ],
-                            "idShort": "created_at",
-                            "modelType": "Property",
-                            "qualifiers": [
-                              {
-                                "kind": "ConceptQualifier",
-                                "type": "InputRequired",
-                                "value": "true",
-                                "valueType": "xs:string"
-                              },
-                              {
-                                "kind": "ConceptQualifier",
-                                "type": "OpenApiSchema",
-                                "value": "{\"format\":\"date-time\",\"type\":\"string\"}",
-                                "valueType": "xs:string"
-                              }
-                            ],
-                            "semanticId": {
-                              "keys": [
-                                {
-                                  "type": "GlobalReference",
-                                  "value": "urn:sopl:operations:0:1:api:UpdateOperation:body:dependencies:Item:created_at"
-                                }
-                              ],
-                              "type": "ExternalReference"
-                            },
-                            "valueType": "xs:string"
-                          },
-                          {
-                            "description": [
-                              {
-                                "language": "en",
-                                "text": "Required."
-                              }
-                            ],
-                            "idShort": "dependency_type",
-                            "modelType": "Property",
-                            "qualifiers": [
-                              {
-                                "kind": "ConceptQualifier",
-                                "type": "InputRequired",
-                                "value": "true",
-                                "valueType": "xs:string"
-                              },
-                              {
-                                "kind": "ConceptQualifier",
-                                "type": "OpenApiSchema",
-                                "value": "{\"enum\":[\"FINISH_TO_START\",\"START_TO_START\"],\"type\":\"string\"}",
-                                "valueType": "xs:string"
-                              }
-                            ],
-                            "semanticId": {
-                              "keys": [
-                                {
-                                  "type": "GlobalReference",
-                                  "value": "urn:sopl:operations:0:1:api:UpdateOperation:body:dependencies:Item:dependency_type"
-                                }
-                              ],
-                              "type": "ExternalReference"
-                            },
-                            "valueType": "xs:string"
-                          },
-                          {
-                            "description": [
-                              {
-                                "language": "en",
-                                "text": "Required."
-                              }
-                            ],
-                            "idShort": "depends_on_operation_id",
-                            "modelType": "Property",
-                            "qualifiers": [
-                              {
-                                "kind": "ConceptQualifier",
-                                "type": "InputRequired",
-                                "value": "true",
-                                "valueType": "xs:string"
-                              },
-                              {
-                                "kind": "ConceptQualifier",
-                                "type": "OpenApiSchema",
-                                "value": "{\"format\":\"uuid\",\"type\":\"string\"}",
-                                "valueType": "xs:string"
-                              }
-                            ],
-                            "semanticId": {
-                              "keys": [
-                                {
-                                  "type": "GlobalReference",
-                                  "value": "urn:sopl:operations:0:1:api:UpdateOperation:body:dependencies:Item:depends_on_operation_id"
-                                }
-                              ],
-                              "type": "ExternalReference"
-                            },
-                            "valueType": "xs:string"
-                          },
-                          {
-                            "description": [
-                              {
-                                "language": "en",
-                                "text": "Required."
-                              }
-                            ],
-                            "idShort": "id",
-                            "modelType": "Property",
-                            "qualifiers": [
-                              {
-                                "kind": "ConceptQualifier",
-                                "type": "InputRequired",
-                                "value": "true",
-                                "valueType": "xs:string"
-                              },
-                              {
-                                "kind": "ConceptQualifier",
-                                "type": "OpenApiSchema",
-                                "value": "{\"format\":\"uuid\",\"type\":\"string\"}",
-                                "valueType": "xs:string"
-                              }
-                            ],
-                            "semanticId": {
-                              "keys": [
-                                {
-                                  "type": "GlobalReference",
-                                  "value": "urn:sopl:operations:0:1:api:UpdateOperation:body:dependencies:Item:id"
-                                }
-                              ],
-                              "type": "ExternalReference"
-                            },
-                            "valueType": "xs:string"
-                          }
-                        ]
-                      }
-                    ]
-                  },
-                  {
-                    "description": [
-                      {
-                        "language": "en",
-                        "text": "Optional; omit to let the API use its default. Explicit null is distinct from omission."
-                      }
-                    ],
-                    "idShort": "due_date",
-                    "modelType": "Property",
-                    "qualifiers": [
-                      {
-                        "kind": "ConceptQualifier",
-                        "type": "InputRequired",
-                        "value": "false",
-                        "valueType": "xs:string"
-                      },
-                      {
-                        "kind": "ConceptQualifier",
-                        "type": "OpenApiSchema",
-                        "value": "{\"format\":\"date-time\",\"type\":\"string\",\"x-nullable\":true}",
-                        "valueType": "xs:string"
-                      }
-                    ],
-                    "semanticId": {
-                      "keys": [
-                        {
-                          "type": "GlobalReference",
-                          "value": "urn:sopl:operations:0:1:api:UpdateOperation:body:due_date"
-                        }
-                      ],
-                      "type": "ExternalReference"
-                    },
-                    "valueType": "xs:string"
-                  },
-                  {
-                    "contentType": "application/json",
-                    "description": [
-                      {
-                        "language": "en",
-                        "text": "Optional; omit to let the API use its default. Supply JSON as UTF-8 bytes in an application/json Blob (base64 in AAS JSON)."
-                      }
-                    ],
-                    "idShort": "payload",
-                    "modelType": "Blob",
-                    "qualifiers": [
-                      {
-                        "kind": "ConceptQualifier",
-                        "type": "InputRequired",
-                        "value": "false",
-                        "valueType": "xs:string"
-                      },
-                      {
-                        "kind": "ConceptQualifier",
-                        "type": "OpenApiSchema",
-                        "value": "{\"additionalProperties\":true,\"type\":\"object\"}",
-                        "valueType": "xs:string"
-                      }
-                    ],
-                    "semanticId": {
-                      "keys": [
-                        {
-                          "type": "GlobalReference",
-                          "value": "urn:sopl:operations:0:1:api:UpdateOperation:body:payload"
-                        }
-                      ],
-                      "type": "ExternalReference"
-                    }
-                  },
-                  {
-                    "description": [
-                      {
-                        "language": "en",
-                        "text": "Planned operation duration in milliseconds. Optional; omit to let the API use its default. Explicit null is distinct from omission."
-                      }
-                    ],
-                    "idShort": "planned_duration",
-                    "modelType": "Property",
-                    "qualifiers": [
-                      {
-                        "kind": "ConceptQualifier",
-                        "type": "InputRequired",
-                        "value": "false",
-                        "valueType": "xs:string"
-                      },
-                      {
-                        "kind": "ConceptQualifier",
-                        "type": "OpenApiSchema",
-                        "value": "{\"description\":\"Planned operation duration in milliseconds.\",\"format\":\"int64\",\"type\":\"integer\",\"x-nullable\":true}",
-                        "valueType": "xs:string"
-                      }
-                    ],
-                    "semanticId": {
-                      "keys": [
-                        {
-                          "type": "GlobalReference",
-                          "value": "urn:sopl:operations:0:1:api:UpdateOperation:body:planned_duration"
-                        }
-                      ],
-                      "type": "ExternalReference"
-                    },
-                    "valueType": "xs:long"
-                  },
-                  {
-                    "description": [
-                      {
-                        "language": "en",
-                        "text": "Optional; omit to let the API use its default."
-                      }
-                    ],
-                    "idShort": "priority",
-                    "modelType": "Property",
-                    "qualifiers": [
-                      {
-                        "kind": "ConceptQualifier",
-                        "type": "InputRequired",
-                        "value": "false",
-                        "valueType": "xs:string"
-                      },
-                      {
-                        "kind": "ConceptQualifier",
-                        "type": "OpenApiSchema",
-                        "value": "{\"type\":\"integer\"}",
-                        "valueType": "xs:string"
-                      }
-                    ],
-                    "semanticId": {
-                      "keys": [
-                        {
-                          "type": "GlobalReference",
-                          "value": "urn:sopl:operations:0:1:api:UpdateOperation:body:priority"
-                        }
-                      ],
-                      "type": "ExternalReference"
-                    },
-                    "valueType": "xs:long"
-                  },
-                  {
-                    "description": [
-                      {
-                        "language": "en",
-                        "text": "Optional; omit to let the API use its default. Explicit null is distinct from omission."
-                      }
-                    ],
-                    "idShort": "release_date",
-                    "modelType": "Property",
-                    "qualifiers": [
-                      {
-                        "kind": "ConceptQualifier",
-                        "type": "InputRequired",
-                        "value": "false",
-                        "valueType": "xs:string"
-                      },
-                      {
-                        "kind": "ConceptQualifier",
-                        "type": "OpenApiSchema",
-                        "value": "{\"format\":\"date-time\",\"type\":\"string\",\"x-nullable\":true}",
-                        "valueType": "xs:string"
-                      }
-                    ],
-                    "semanticId": {
-                      "keys": [
-                        {
-                          "type": "GlobalReference",
-                          "value": "urn:sopl:operations:0:1:api:UpdateOperation:body:release_date"
-                        }
-                      ],
-                      "type": "ExternalReference"
-                    },
-                    "valueType": "xs:string"
-                  }
-                ]
+                "type": "ExternalReference"
               }
             }
-          ],
-          "modelType": "Operation",
-          "outputVariables": [
-            {
-              "value": {
-                "description": [
-                  {
-                    "language": "en",
-                    "text": "HTTP status returned by the upstream API, including documented error statuses."
-                  }
-                ],
-                "idShort": "HttpStatusCode",
-                "modelType": "Property",
-                "semanticId": {
-                  "keys": [
-                    {
-                      "type": "GlobalReference",
-                      "value": "urn:sopl:operations:0:1:api:HttpStatusCode"
-                    }
-                  ],
-                  "type": "ExternalReference"
-                },
-                "valueType": "xs:int"
-              }
-            },
-            {
-              "value": {
-                "contentType": "application/json",
-                "description": [
-                  {
-                    "language": "en",
-                    "text": "Complete upstream JSON response. HTTP errors are not success; inspect HttpStatusCode. Adapter failures use the AAS invocation result."
-                  }
-                ],
-                "idShort": "Response",
-                "modelType": "Blob",
-                "qualifiers": [
-                  {
-                    "kind": "ConceptQualifier",
-                    "type": "OpenApiResponses",
-                    "value": "{\"200\":{\"properties\":{\"is_current_operation\":{\"type\":\"boolean\"},\"operation\":{\"properties\":{\"created_at\":{\"format\":\"date-time\",\"type\":\"string\"},\"dependencies\":{\"items\":{\"properties\":{\"created_at\":{\"format\":\"date-time\",\"type\":\"string\"},\"dependency_type\":{\"enum\":[\"FINISH_TO_START\",\"START_TO_START\"],\"type\":\"string\"},\"depends_on_operation_id\":{\"format\":\"uuid\",\"type\":\"string\"},\"id\":{\"format\":\"uuid\",\"type\":\"string\"}},\"required\":[\"id\",\"depends_on_operation_id\",\"dependency_type\",\"created_at\"],\"type\":\"object\"},\"type\":\"array\"},\"due_date\":{\"format\":\"date-time\",\"type\":\"string\"},\"finish_time\":{\"oneOf\":[{\"format\":\"date-time\",\"type\":\"string\"},{\"type\":\"null\"}]},\"id\":{\"format\":\"uuid\",\"type\":\"string\"},\"job_id\":{\"oneOf\":[{\"type\":\"string\"},{\"type\":\"null\"}]},\"outcome\":{\"type\":\"string\"},\"payload\":{\"additionalProperties\":true,\"type\":\"object\"},\"planned_duration\":{\"description\":\"Planned operation duration in milliseconds.\",\"format\":\"int64\",\"type\":\"integer\"},\"priority\":{\"type\":\"integer\"},\"release_date\":{\"format\":\"date-time\",\"type\":\"string\"},\"resource_id\":{\"type\":\"string\"},\"retry_count\":{\"type\":\"integer\"},\"start_time\":{\"oneOf\":[{\"format\":\"date-time\",\"type\":\"string\"},{\"type\":\"null\"}]},\"state\":{\"type\":\"string\"},\"termination_reason\":{\"type\":\"string\"}},\"required\":[\"id\",\"payload\",\"resource_id\",\"priority\",\"dependencies\",\"state\",\"outcome\",\"termination_reason\",\"retry_count\",\"created_at\"],\"type\":\"object\"}},\"required\":[\"operation\",\"is_current_operation\"],\"type\":\"object\"},\"400\":{\"properties\":{\"code\":{\"type\":\"string\"},\"details\":{\"additionalProperties\":true,\"type\":\"object\"},\"error\":{\"type\":\"string\"},\"message\":{\"type\":\"string\"}},\"required\":[\"error\",\"message\",\"code\"],\"type\":\"object\"},\"404\":{\"properties\":{\"code\":{\"type\":\"string\"},\"details\":{\"additionalProperties\":true,\"type\":\"object\"},\"error\":{\"type\":\"string\"},\"message\":{\"type\":\"string\"}},\"required\":[\"error\",\"message\",\"code\"],\"type\":\"object\"},\"409\":{\"properties\":{\"code\":{\"type\":\"string\"},\"details\":{\"additionalProperties\":true,\"type\":\"object\"},\"error\":{\"type\":\"string\"},\"message\":{\"type\":\"string\"}},\"required\":[\"error\",\"message\",\"code\"],\"type\":\"object\"}}",
-                    "valueType": "xs:string"
-                  }
-                ],
-                "semanticId": {
-                  "keys": [
-                    {
-                      "type": "GlobalReference",
-                      "value": "urn:sopl:operations:0:1:api:UpdateOperation:Response"
-                    }
-                  ],
-                  "type": "ExternalReference"
-                }
-              }
-            }
-          ],
-          "qualifiers": [
-            {
-              "kind": "ConceptQualifier",
-              "type": "HttpMethod",
-              "value": "POST",
-              "valueType": "xs:string"
-            },
-            {
-              "kind": "ConceptQualifier",
-              "type": "ApiPath",
-              "value": "/operations/{operation_id}/update",
-              "valueType": "xs:string"
-            }
-          ],
-          "semanticId": {
-            "keys": [
-              {
-                "type": "GlobalReference",
-                "value": "urn:sopl:operations:0:1:api:UpdateOperation"
-              }
-            ],
-            "type": "ExternalReference"
-          }
-        },
-        {
-          "description": [
-            {
-              "language": "en",
-              "text": "Reference to the separate OperationHistory Time Series submodel."
-            }
-          ],
-          "idShort": "OperationHistory",
-          "modelType": "ReferenceElement",
-          "semanticId": {
-            "keys": [
-              {
-                "type": "GlobalReference",
-                "value": "urn:sopl:operations:0:1:OperationHistory"
-              }
-            ],
-            "type": "ExternalReference"
-          }
-        },
-        {
-          "description": [
-            {
-              "language": "en",
-              "text": "Reference to the separate DispatchEventHistory Time Series submodel."
-            }
-          ],
-          "idShort": "DispatchEventHistory",
-          "modelType": "ReferenceElement",
-          "semanticId": {
-            "keys": [
-              {
-                "type": "GlobalReference",
-                "value": "urn:sopl:operations:0:1:DispatchEventHistory"
-              }
-            ],
-            "type": "ExternalReference"
-          }
+          ]
         }
       ]
     }

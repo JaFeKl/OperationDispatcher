@@ -219,7 +219,34 @@ def test_complete_action_contract_and_unbound_history_references():
     document = bundled_document()
     assert set(document) == {"submodels"}
     submodel = document["submodels"][0]
-    assert len(submodel["submodelElements"]) == 12
+    top_level = {node["idShort"]: node for node in submodel["submodelElements"]}
+    assert top_level.keys() == {
+        "Dispatcher",
+        "QueueSize",
+        "Queue",
+        "CurrentOperation",
+        "OperationActions",
+        "HistoryReferences",
+    }
+    operation_actions = top_level["OperationActions"]
+    assert operation_actions["modelType"] == "SubmodelElementCollection"
+    assert operation_actions["semanticId"]["keys"][0]["value"] == (
+        "urn:sopl:operations:0:1:OperationActions"
+    )
+    assert {node["idShort"] for node in operation_actions["value"]} == {
+        "AddOperations",
+        "CancelOperation",
+        "CompleteOperation",
+        "PauseOperation",
+        "ResumeOperation",
+        "UpdateOperation",
+    }
+    assert all(node["modelType"] == "Operation" for node in operation_actions["value"])
+    assert {
+        node["idShort"]
+        for node in top_level["Dispatcher"]["value"]
+        if node["modelType"] == "Operation"
+    } == {"PauseDispatcher", "ResumeDispatcher"}
     actions = {
         node["idShort"]: node
         for node in json_nodes(submodel)
@@ -269,9 +296,14 @@ def test_complete_action_contract_and_unbound_history_references():
             if "InputRequired" in qs:
                 assert qs["InputRequired"] in {"true", "false"}
                 assert isinstance(json.loads(qs["OpenApiSchema"]), dict)
+    history_references = top_level["HistoryReferences"]
+    assert history_references["modelType"] == "SubmodelElementCollection"
+    assert history_references["semanticId"]["keys"][0]["value"] == (
+        "urn:sopl:operations:0:1:HistoryReferences"
+    )
     references = {
         node["idShort"]: node
-        for node in submodel["submodelElements"]
+        for node in history_references["value"]
         if node["modelType"] == "ReferenceElement"
     }
     assert references.keys() == {"OperationHistory", "DispatchEventHistory"}
@@ -399,7 +431,7 @@ def test_instance_binds_actions_and_histories_without_mutating_template(tmp_path
     restored = next(iter(read_aas_json_file(path)))
     for name in ("PauseDispatcher", "ResumeDispatcher", "AddOperations"):
         parent = (
-            restored
+            restored.get_referable("OperationActions")
             if name == "AddOperations"
             else restored.get_referable("Dispatcher")
         )
@@ -408,12 +440,16 @@ def test_instance_binds_actions_and_histories_without_mutating_template(tmp_path
         assert qs["invocationDelegation"].startswith("https://example.com/")
         assert qs["HttpMethod"] == "POST"
         assert len(action.output_variable) == 2
-    assert restored.get_referable("OperationHistory").value == history
-    assert restored.get_referable("DispatchEventHistory").value == events
+    restored_references = restored.get_referable("HistoryReferences")
+    assert restored_references.get_referable("OperationHistory").value == history
+    assert restored_references.get_referable("DispatchEventHistory").value == events
     fresh = create_template()
-    assert fresh.get_referable("OperationHistory").value is None
+    assert (
+        fresh.get_referable("HistoryReferences").get_referable("OperationHistory").value
+        is None
+    )
     for action in (
-        fresh.get_referable("AddOperations"),
+        fresh.get_referable("OperationActions").get_referable("AddOperations"),
         fresh.get_referable("Dispatcher").get_referable("PauseDispatcher"),
     ):
         assert "invocationDelegation" not in {q.type for q in action.qualifier}

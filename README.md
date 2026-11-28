@@ -352,7 +352,9 @@ The reusable Operations submodel is developed in
 [src/operation_dispatcher_aas/submodel_templates/operations](src/operation_dispatcher_aas/submodel_templates/operations/README.md).
 The initial V_0_1 draft models dispatcher runtime state, an ordered queue, the
 current operation, all eight management actions with input/response schemas, and
-references to operation and dispatch-event histories. Consumers supply asset
+references to operation and dispatch-event histories. Operation-management actions
+are grouped in `OperationActions`, and history links in `HistoryReferences`.
+Consumers supply asset
 payloads, instance identifiers, history targets and delegation endpoints.
 
 Reuse the fully generated

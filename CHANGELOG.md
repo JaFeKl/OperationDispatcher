@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Group the six operation-management actions under `OperationActions` and both
+  history links under `HistoryReferences`, preserving their signatures and semantics.
 - Add optional `aas` dependencies and the `operation_dispatcher_aas` package,
   hosting the initial Operations V_0_1 draft under `submodel_templates`, with
   a generated reusable JSON template, independent contract versioning,

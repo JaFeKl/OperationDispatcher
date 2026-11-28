@@ -214,15 +214,22 @@ class Operations:
                 },
             )
         values.append(current_operation)
-        values.extend(
-            operation_action(name, self.operation_endpoints.get(name))
-            for name in OPERATION_ACTION_NAMES
+        values.append(
+            _collection(
+                "OperationActions",
+                [
+                    operation_action(name, self.operation_endpoints.get(name))
+                    for name in OPERATION_ACTION_NAMES
+                ],
+                "Actions for adding, cancelling, completing, pausing, resuming and updating operations.",
+            )
         )
+        history_references = []
         for name, target in (
             ("OperationHistory", self.operation_history_reference),
             ("DispatchEventHistory", self.dispatch_event_history_reference),
         ):
-            values.append(
+            history_references.append(
                 model.ReferenceElement(
                     name,
                     deepcopy(target),
@@ -232,6 +239,13 @@ class Operations:
                     },
                 )
             )
+        values.append(
+            _collection(
+                "HistoryReferences",
+                history_references,
+                "References to the separate operation and dispatch-event history submodels.",
+            )
+        )
         values.extend(deepcopy(self.extra_elements))
         if len({e.id_short for e in values}) != len(values):
             raise ValueError("Duplicate dispatcher element idShort")
