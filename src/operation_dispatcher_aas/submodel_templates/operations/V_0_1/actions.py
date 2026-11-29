@@ -31,7 +31,12 @@ def _signatures() -> dict[str, model.Operation]:
 
 
 def operation_action(name: str, endpoint: str | None = None) -> model.Operation:
-    """Return an independent signature, optionally bound to an adapter endpoint."""
+    """Return a signature bound, if requested, to a BaSyx delegate endpoint.
+
+    BaSyx POSTs an array of AAS OperationVariables to this URL. The delegate
+    translates these to the dispatcher API and returns AAS output variables;
+    HttpMethod and ApiPath are adapter metadata, not BaSyx routing instructions.
+    """
     operation = deepcopy(_signatures()[name])
     if endpoint is not None:
         url = urlsplit(endpoint)

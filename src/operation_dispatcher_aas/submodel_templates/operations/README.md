@@ -157,7 +157,7 @@ The instantiator retains caller-supplied identity and administrative metadata.
 It replaces elements and sets the kind to Instance. It performs no runtime I/O.
 
 Applications can bind `pause_dispatcher_endpoint`, `resume_dispatcher_endpoint`
-and `operation_endpoints={"AddOperations": "https://example.com/operations/add"}`
+and `operation_endpoints={"AddOperations": "https://example.com/delegate/operations/add"}`
 on Operations. The operation_endpoints mapping accepts the six OperationActions
 names. These optional HTTP(S) adapter URLs add invocationDelegation qualifiers;
 they are unset in the template. The adapter handles HTTP path substitution,
@@ -166,8 +166,84 @@ request mapping, schema validation and invocation execution.
 Bind `operation_history_reference` and `dispatch_event_history_reference` to
 ModelReferences targeting the application's separate history submodels. Both
 ReferenceElements are always declared under HistoryReferences and remain unset
-when no target is given.
-History submodels and concept descriptions are not bundled in this template.
+when no target is given. History submodels and concept descriptions are not
+bundled in this template.
+
+### BaSyx Go operation delegation
+
+The declarations follow the [BaSyx v1.1.5 delegation example](https://github.com/eclipse-basyx/basyx-go-components/tree/v1.1.5/examples/BaSyxDelegatedOperationsExample).
+The configured URL belongs to an AAS-aware delegate adapter. This package
+generates the declarations; it does not provide that adapter or a BaSyx server.
+The dispatcher REST endpoints expect ordinary API payloads and need this
+translation layer when called through BaSyx.
+
+Set exactly one qualifier on each configured **Operation**, including operations
+inside collections:
+
+```json
+{
+  "type": "invocationDelegation",
+  "valueType": "xs:string",
+  "value": "https://example.com/delegate/operations/pause"
+}
+```
+
+The generated template omits this qualifier until an endpoint is configured.
+An empty-string qualifier is not a usable unset value: BaSyx rejects it at
+invocation time. A collection-level qualifier does not configure its operations.
+
+In [BaSyx v1.1.5's implementation](https://github.com/eclipse-basyx/basyx-go-components/blob/v1.1.5/internal/submodelrepository/api/operation_delegation.go),
+the repository POSTs JSON to that exact URL with Content-Type application/json.
+It sends an array of AAS OperationVariables, combining input and inoutput
+arguments. For example, pausing an operation without optional metadata sends:
+
+```json
+[
+  {
+    "value": {
+      "modelType": "Property",
+      "idShort": "operation_id",
+      "valueType": "xs:string",
+      "value": "12345678-1234-5678-1234-567812345678"
+    }
+  }
+]
+```
+
+This is the repository-to-delegate body. Clients invoking the AAS repository use
+an OperationRequest object with inputArguments instead. Dispatcher pause/resume
+have no inputs, so their delegate receives `[]`. Collection and list arguments
+remain nested AAS elements, and Blob values contain base64-encoded bytes.
+BaSyx also converts value-only invocations to AAS variables before delegation.
+
+The delegate validates and translates these inputs, calls the dispatcher, then
+returns HTTP 200 with an array of AAS OperationVariables containing
+HttpStatusCode and Response. HttpStatusCode is an xs:int Property whose full
+metadata value is a lexical string, such as `"200"`. Response is an
+application/json Blob containing the complete upstream JSON as UTF-8 bytes,
+base64-encoded in AAS JSON. BaSyx also accepts an OperationResult object with
+outputArguments containing that same variable array; a raw dispatcher JSON
+response is not the delegation response format.
+
+Documented upstream errors are carried in these output variables, including
+their original status code. Adapter failures use the AAS invocation result or
+a delegate HTTP error. A completed delegation does not establish that the
+upstream action succeeded; clients must inspect HttpStatusCode.
+
+HttpMethod, ApiPath, InputRequired, OpenApiSchema and OpenApiResponses are this
+contract's adapter metadata. BaSyx's delegation transport does not interpret
+them, substitute operation_id into a route, or validate those OpenAPI schemas.
+The delegate performs that mapping and validation.
+
+Clients invoke the grouped actions using paths such as
+`/submodels/<base64url-submodel-id>/submodel-elements/OperationActions.PauseOperation/invoke`.
+Dispatcher controls use `Dispatcher.PauseDispatcher` and
+`Dispatcher.ResumeDispatcher` in the same path position.
+
+The BaSyx deployment must configure SMREPO_DELEGATION_TRUSTED_HOSTS for the
+delegate host and port, including trusted resolved IP addresses as shown in the
+example's [Docker Compose configuration](https://github.com/eclipse-basyx/basyx-go-components/blob/v1.1.5/examples/BaSyxDelegatedOperationsExample/docker-compose.yml).
+This deployment setting is separate from the template.
 
 ## Identifiers
 

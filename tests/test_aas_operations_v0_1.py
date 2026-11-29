@@ -405,6 +405,22 @@ def test_nested_input_constraints_and_response_schemas_are_preserved():
 
 
 def test_instance_binds_actions_and_histories_without_mutating_template(tmp_path):
+    operation_endpoints = {
+        name: f"https://example.com/delegate/operations/{suffix}"
+        for name, suffix in (
+            ("AddOperations", "add"),
+            ("CancelOperation", "cancel"),
+            ("CompleteOperation", "complete"),
+            ("PauseOperation", "pause"),
+            ("ResumeOperation", "resume"),
+            ("UpdateOperation", "update"),
+        )
+    }
+    expected_endpoints = {
+        **operation_endpoints,
+        "PauseDispatcher": "https://example.com/delegate/dispatcher/pause",
+        "ResumeDispatcher": "https://example.com/delegate/dispatcher/resume",
+    }
     history = model.ModelReference(
         (model.Key(model.KeyTypes.SUBMODEL, "urn:example:operation-history"),),
         model.Submodel,
@@ -419,9 +435,9 @@ def test_instance_binds_actions_and_histories_without_mutating_template(tmp_path
         submodel,
         Operations(
             payload_builder=machine_payload,
-            pause_dispatcher_endpoint="https://example.com/dispatcher/pause",
-            resume_dispatcher_endpoint="https://example.com/dispatcher/resume",
-            operation_endpoints={"AddOperations": "https://example.com/operations/add"},
+            pause_dispatcher_endpoint=expected_endpoints["PauseDispatcher"],
+            resume_dispatcher_endpoint=expected_endpoints["ResumeDispatcher"],
+            operation_endpoints=operation_endpoints,
             operation_history_reference=history,
             dispatch_event_history_reference=events,
         ),
@@ -429,17 +445,36 @@ def test_instance_binds_actions_and_histories_without_mutating_template(tmp_path
     path = tmp_path / "bound-instance.json"
     write_aas_json_file(path, model.DictIdentifiableStore([submodel]))
     restored = next(iter(read_aas_json_file(path)))
-    for name in ("PauseDispatcher", "ResumeDispatcher", "AddOperations"):
+    document = json.loads(path.read_text())
+    serialized_actions = {
+        node["idShort"]: node
+        for node in json_nodes(document)
+        if node.get("modelType") == "Operation"
+    }
+    assert serialized_actions.keys() == expected_endpoints.keys()
+    for name, endpoint in expected_endpoints.items():
         parent = (
             restored.get_referable("OperationActions")
-            if name == "AddOperations"
+            if name in operation_endpoints
             else restored.get_referable("Dispatcher")
         )
         action = parent.get_referable(name)
         qs = {q.type: q.value for q in action.qualifier}
-        assert qs["invocationDelegation"].startswith("https://example.com/")
+        assert qs["invocationDelegation"] == endpoint
         assert qs["HttpMethod"] == "POST"
         assert len(action.output_variable) == 2
+        # BaSyx v1.1.5 resolves this exact qualifier on the Operation itself.
+        delegation = [
+            q
+            for q in serialized_actions[name]["qualifiers"]
+            if q["type"] == "invocationDelegation"
+        ]
+        assert len(delegation) == 1
+        assert delegation[0]["valueType"] == "xs:string"
+        assert delegation[0]["value"] == endpoint
+    for node in json_nodes(document):
+        if node.get("modelType") in {"Submodel", "SubmodelElementCollection"}:
+            assert "invocationDelegation" not in qualifiers(node)
     restored_references = restored.get_referable("HistoryReferences")
     assert restored_references.get_referable("OperationHistory").value == history
     assert restored_references.get_referable("DispatchEventHistory").value == events
@@ -448,11 +483,13 @@ def test_instance_binds_actions_and_histories_without_mutating_template(tmp_path
         fresh.get_referable("HistoryReferences").get_referable("OperationHistory").value
         is None
     )
-    for action in (
-        fresh.get_referable("OperationActions").get_referable("AddOperations"),
-        fresh.get_referable("Dispatcher").get_referable("PauseDispatcher"),
-    ):
-        assert "invocationDelegation" not in {q.type for q in action.qualifier}
+    for name in expected_endpoints:
+        parent = fresh.get_referable(
+            "OperationActions" if name in operation_endpoints else "Dispatcher"
+        )
+        assert "invocationDelegation" not in {
+            q.type for q in parent.get_referable(name).qualifier
+        }
 
 
 @pytest.mark.parametrize(
